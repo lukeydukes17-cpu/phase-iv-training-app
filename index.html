@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Phase IV">
+<meta name="theme-color" content="#0B0F1A">
+<link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACwklEQVR42u3awVHcMBiG4ayGG5nhlAsFcd4C3EHqSSGUQh1cUwAN4I1jy7b8/c97ZVlg9YzR/NLt+eX1h/RdzUcgOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+CQ4BAcgqNT9/eP+/uHzwEOwSE41L2nan/w39+/Hnx1+tdrfv759OSoKOOYd4AjU0Y1H40MPjw5BIfgEByCQ3AIjhHrO9ksMict9OTotaJ1Jui1/q1sX9dSZyvlDt4er+79rZwATw7BITgEh2xIj2rJOfu07JXmHOVknPVucOTIqOOjkcGHDangEByCQ3AIDsExVvtNM+PnpCWeHHusYoUJujukZMxW6OBtyYq6CWZDKjgEh+CQDekOLT9bn/7n9eYchWSM885wXFtGBR+NDD5sSAWH4BAcgkNwCI5ROmaCGTwnDX9y7L1y2RN0d0jJmK3EwdvyVXQTzIZUcAgOwSEb0n6tOEyfVn1j6ga2kXGtnwXH9VYr0kcjgw8bUsEhOASH4BAcguPkzppX5s1JM58cx69T5AQ99t/KkauVeraSfPC2Ys3cBLMhFRyCQ3DIhrRHq0/Ppw3fbs6RLOOiPxeOa6xQmI9GBh82pIJDcAgOwSE4BMdpjTCjTJqTpj05zl2bsAm6O6RkzJZ58LZ6ndwEsyEVHIJDcMiGdFsbT8ynzW9izpEpI+Z3gGPcVYnx0cjgw4ZUcAgOwSE4BIfgOKHR5pIZc9KcJ8c46xEzQXeHlIzZ0g7eNq6Nm2A2pIJDcAgO2ZCurcsp+dTprcw50mQE/z51cYy5EgE+Ghl82JAKDsEhOASH4BAchzbyLPLqc9KEJ8eYaxAwQXeHlIzZcg7euqyHm2A2pIJDcGinbs8vrz4FeXIIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkMD9wUPGL8B86DskgAAAABJRU5ErkJggg==">
+<title>Phase IV — Daily</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Bungee&family=VT323&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F1A; --card:#121A2C; --card2:#1A2540; --line:#2B3B5E;
+    --ink:#F6EFE6; --dim:#93A4C4; --accent:#FF7A2F; --accent-soft:#2A1C18;
+    --amber:#5BC0EB;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; background:var(--bg); color:var(--ink);}
+  body{font-family:'Barlow',-apple-system,system-ui,sans-serif; font-size:16px; line-height:1.45;
+       padding-bottom:calc(84px + env(safe-area-inset-bottom));}
+  header{position:sticky; top:0; z-index:50;
+         background:linear-gradient(180deg, #101728 0%, var(--bg) 100%);
+         padding:calc(10px + env(safe-area-inset-top)) 14px 0; border-bottom:1px solid var(--line);}
+  .brand{display:flex; flex-direction:column; gap:2px; max-width:86px;}
+  .brand h1{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:11px;
+            letter-spacing:.09em; text-transform:uppercase; margin:0; line-height:1.18; color:var(--dim);}
+  .brand h1 em{font-style:normal; color:var(--dim);}
+  .brand h1 span{color:var(--accent);}
+  .brand h1 span{color:var(--accent);}
+  .brand .sub{font-size:9px; color:var(--dim); letter-spacing:.12em; text-transform:uppercase;
+              font-family:'Barlow Condensed',sans-serif;}
+  .weekbar{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:center; margin:10px 0;}
+  .weekbar .lbl{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px;
+                letter-spacing:.14em; color:var(--dim); text-transform:uppercase;}
+  .weeks{display:grid; grid-template-columns:repeat(7,1fr); gap:4px;}
+  .wk{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px;
+      padding:9px 0; text-align:center; border:1px solid var(--line); border-radius:8px;
+      background:var(--card); color:var(--dim); cursor:pointer;}
+  .wk.active{background:var(--accent); border-color:var(--accent); color:#0B0F1A; box-shadow:0 0 12px rgba(255,122,47,.35);}
+  .tabs{display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none;}
+  .tabs::-webkit-scrollbar{display:none;}
+  .tab{flex:0 0 auto; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:16px;
+       letter-spacing:.06em; text-transform:uppercase; padding:8px 14px; border-radius:999px;
+       border:1px solid var(--line); background:var(--card); color:var(--dim); cursor:pointer;}
+  .tab.active{color:var(--accent); border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 10px rgba(255,122,47,.22);}
+  .segbar{display:flex; gap:0; margin:0 0 12px; border:1px solid var(--line); border-radius:10px;
+          overflow:hidden; background:var(--card);}
+  .seg{flex:1; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px;
+       letter-spacing:.1em; text-transform:uppercase; padding:11px 0; text-align:center;
+       border:none; background:transparent; color:var(--dim); cursor:pointer;
+       border-right:1px solid var(--line);}
+  .seg:last-child{border-right:none;}
+  .seg.active{background:var(--accent); color:#0B0F1A; box-shadow:0 0 14px rgba(255,122,47,.3);}
+  main{padding:14px 14px 30px; max-width:560px; margin:0 auto;}
+  .dayhead{display:flex; align-items:center; justify-content:space-between; margin:2px 0 4px;}
+  .dayhead h2{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:26px;
+              letter-spacing:.04em; text-transform:uppercase; margin:0;}
+  .chip{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em;
+        text-transform:uppercase; color:var(--accent); border:1px solid var(--accent);
+        border-radius:6px; padding:3px 8px; background:var(--accent-soft);}
+  .flow{font-size:12.5px; color:var(--dim); margin:0 0 12px;}
+  .flow b{color:var(--ink); font-weight:600;}
+  .blockhead{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px;
+             letter-spacing:.16em; text-transform:uppercase; color:var(--dim);
+             margin:18px 2px 8px; display:flex; align-items:center; gap:10px;}
+  .blockhead::after{content:""; flex:1; height:1px;
+             background:linear-gradient(90deg, var(--accent), var(--line) 45%); opacity:.55;}
+  .ex{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line);
+      border-radius:12px; padding:12px 12px 12px 10px; margin-bottom:8px; cursor:pointer;
+      box-shadow:none;}
+  .ex:active{background:var(--card2);}
+  .badge{flex:0 0 auto; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px;
+         color:var(--accent); width:36px; text-align:center;}
+  .ex .body{flex:1; min-width:0;}
+  .ex .nm{font-weight:600; font-size:15.5px;}
+  .ex .rx{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:22px;
+          margin:2px 0 1px; color:var(--accent);}
+  .ex .cue{font-size:12.5px; color:var(--dim);}
+  .tick{flex:0 0 auto; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--line);
+        display:flex; align-items:center; justify-content:center; color:transparent; font-size:14px;}
+  .ex.done{opacity:.45; border-color:var(--accent-soft);}
+  .ex.done .tick{background:var(--accent); border-color:var(--accent); color:#0B0F1A;}
+  .clearrow{display:flex; justify-content:flex-end; margin:14px 2px 4px; font-size:13px;}
+  .clearrow a{color:var(--accent); text-decoration:none;}
+  .note{font-size:13px; color:var(--dim); background:var(--card); border:1px solid var(--line);
+        border-radius:12px; padding:12px 14px; margin:12px 0;}
+  .note b{color:var(--ink);}
+  .ph{border:1px dashed var(--line); border-radius:12px; padding:28px 16px; text-align:center;
+      background:var(--card); margin:8px 0;}
+  .ph h3{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:19px;
+         letter-spacing:.08em; text-transform:uppercase; margin:0 0 6px;}
+  .ph p{color:var(--dim); font-size:13.5px; margin:0;}
+  .info h3{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px;
+           letter-spacing:.1em; text-transform:uppercase; margin:20px 0 6px; color:var(--accent);}
+  .info p, .info li{font-size:14.5px;}
+  .info .d{color:var(--dim);}
+  .info ul{margin:4px 0 0; padding-left:18px;}
+  .rest{padding:40px 10px; text-align:center;}
+  .rest h2{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:28px;
+           letter-spacing:.06em; text-transform:uppercase;}
+  .rest p{color:var(--dim);}
+  .bottombar{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--card);
+             border-top:1px solid var(--line); display:flex; align-items:center; gap:14px;
+             padding:10px 14px calc(10px + env(safe-area-inset-bottom));}
+  .prog{flex:1; min-width:0;}
+  .prog .lab{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px;
+             letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin-bottom:5px;}
+  .prog .lab b{color:var(--ink);}
+  .bar{height:6px; border-radius:3px; background:var(--card2); overflow:hidden;}
+  .bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#5BC0EB,#FF7A2F); border-radius:3px; box-shadow:0 0 8px rgba(255,122,47,.6);}
+  .timerbtn{flex:0 0 auto; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px;
+            letter-spacing:.06em; text-transform:uppercase; color:#0B0F1A; background:var(--accent); box-shadow:0 0 14px rgba(255,122,47,.35);
+            border:none; border-radius:999px; padding:12px 20px; min-width:118px; cursor:pointer;}
+  .timerbtn.running{background:var(--card2); color:var(--accent); border:1px solid var(--accent);}
+  .timerbtn.donef{background:#FF7A2F; color:#0B0F1A;}
+
+  /* spine motifs */
+  .spinemark{position:absolute; right:10px; top:calc(6px + env(safe-area-inset-top));
+             opacity:.16; pointer-events:none;}
+  .brandwrap{position:relative; display:grid; grid-template-columns:auto 1fr auto; align-items:center;
+             gap:8px; padding:9px 0 8px;
+             background:radial-gradient(ellipse at 50% 50%, rgba(255,122,47,.05) 0%, rgba(255,122,47,0) 70%);}
+  .brandwrap::before,.brandwrap::after{content:""; position:absolute; left:-14px; right:-14px; height:1px;
+             background:linear-gradient(90deg, transparent, #5BC0EB 8%, #FF7A2F 45%, #FF5C7A 80%, transparent);
+             opacity:.55; box-shadow:0 0 6px rgba(255,122,47,.5);}
+  .brandwrap::before{top:0;} .brandwrap::after{bottom:0;}
+  .blockhead .vert{flex:0 0 auto; opacity:.75;}
+  .heroband{display:flex; align-items:center; gap:12px;
+            background:linear-gradient(90deg, var(--accent-soft), var(--card) 65%);
+            border:1px solid var(--line); border-left:3px solid var(--accent);
+            border-radius:12px; padding:12px 14px; margin:0 0 12px;}
+  .heroband .txt{flex:1; min-width:0;}
+  .heroband .lbl{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:11.5px;
+                 letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:2px;}
+  .heroband .cue{font-size:13px; color:var(--ink); line-height:1.35;}
+  .segwatch{display:flex; align-items:flex-start; gap:10px; background:var(--accent-soft);
+            border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin:14px 0 4px;}
+  .segwatch .t{font-size:12.5px; color:var(--ink);}
+  .segwatch .t b{color:var(--accent);}
+  .divider{display:flex; align-items:center; justify-content:center; margin:22px 0 6px; opacity:.3;}
+
+
+  /* evolution performance training banner */
+  .epbanner{position:relative; text-align:center; padding:2px 4px; margin:0;}
+  .epbanner .ep{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px;
+                letter-spacing:.13em; text-transform:uppercase; color:var(--accent); margin:0;
+                line-height:1.04;}
+  .epbanner .by{font-family:'Barlow',sans-serif; font-weight:500; font-size:8.5px;
+                letter-spacing:.2em; text-transform:uppercase; color:var(--dim); margin-top:6px;}
+
+  @keyframes epglow{
+    0%,100%{text-shadow:0 1px 0 #0B0F1A, 0 0 8px rgba(255,122,47,.35);}
+    50%{text-shadow:0 1px 0 #0B0F1A, 0 0 13px rgba(255,122,47,.6);}
+  }
+  @media (prefers-reduced-motion: reduce){ .epbanner .ep{animation:none;} }
+
+
+  /* ===== retro CRT layer ===== */
+  body::before{content:""; position:fixed; inset:0; z-index:200; pointer-events:none;
+    background:repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
+               rgba(0,0,0,.26) 3px, rgba(0,0,0,.26) 4px);
+    mix-blend-mode:multiply; opacity:.55;}
+  body::after{content:""; position:fixed; inset:0; z-index:201; pointer-events:none;
+    background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 52%, rgba(0,0,0,.55) 100%);}
+  @keyframes flicker{0%,96%,100%{opacity:1;}97%{opacity:.92;}98%{opacity:.98;}99%{opacity:.9;}}
+  header{animation:flicker 7s steps(1) infinite;}
+  /* chunky retro type */
+  .brand h1{font-family:'Bungee',sans-serif !important; font-size:9.5px !important;
+            letter-spacing:.01em !important; line-height:1.42 !important; color:#9FB4D6 !important;}
+  .epbanner .ep{font-family:'Bungee',sans-serif !important; font-size:14.5px !important;
+                letter-spacing:.02em !important; line-height:1.24 !important;
+                color:#FFB27A !important;
+                text-shadow:0 1px 0 #0B0F1A, 0 0 10px rgba(255,122,47,.45) !important;
+                animation:epglow 4.2s ease-in-out infinite;}
+  .epbanner .by{font-family:'VT323',monospace !important; font-size:14px !important;
+                letter-spacing:.18em !important; color:var(--amber) !important;
+                text-shadow:0 0 6px rgba(91,192,235,.7);}
+  .ex .rx{font-family:'VT323',monospace !important; font-size:29px !important;
+          letter-spacing:.02em !important; line-height:1;}
+  .prog .lab{font-family:'VT323',monospace !important; font-size:17px !important; letter-spacing:.1em !important;}
+  .timerbtn{font-family:'VT323',monospace !important; font-size:22px !important; letter-spacing:.08em !important;}
+  .wk{font-family:'VT323',monospace !important; font-size:20px !important;}
+  .railtxt,.footspine .ft{font-family:'Bungee',sans-serif !important; letter-spacing:.14em !important;}
+  /* hard-edged retro chrome */
+  .ex,.wk,.tab,details,.note,.heroband,.segwatch,.ph,.segbar{border-radius:3px !important;}
+  .tick{border-radius:2px !important;}
+  .timerbtn{border-radius:3px !important;}
+  .bar,.bar i{border-radius:0 !important;}
+  .ex{border-left:3px solid var(--line);}
+  .ex.done{border-left-color:var(--accent);}
+  .badge{font-family:'VT323',monospace !important; font-size:19px !important; color:var(--amber);}
+  .blockhead{color:var(--amber);}
+  .blockhead::after{background:linear-gradient(90deg, var(--amber), var(--line) 45%) !important;}
+  .heroband .lbl{color:var(--amber);}
+  .chip{border-radius:2px !important; font-family:'VT323',monospace; font-size:15px;}
+
+  .blocktip{font-family:'VT323',monospace; font-size:15.5px; line-height:1.25; color:var(--amber);
+            background:var(--card); border-left:3px solid var(--amber); border-radius:3px;
+            padding:7px 10px; margin:-2px 0 9px; opacity:.92;}
+  .ex .tip{font-family:'VT323',monospace; font-size:15px; line-height:1.2; color:var(--accent);
+           margin-top:4px; opacity:.85;}
+
+  .phaselbl{font-family:'VT323',monospace; font-size:16px; letter-spacing:.08em; color:var(--dim);
+            margin:-4px 0 8px; text-transform:uppercase;}
+  .phaselbl b{color:var(--accent); font-weight:400;}
+  .chips{display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;}
+  .daynote{font-family:'VT323',monospace; font-size:16px; line-height:1.25; color:var(--ink);
+           background:var(--card); border:1px solid var(--line); border-radius:3px; padding:8px 10px; margin:0 0 6px;}
+  /* side spine rails */
+  .rail{position:fixed; top:0; bottom:0; width:78px; display:none; align-items:center;
+        justify-content:center; pointer-events:none; z-index:5;}
+  .rail.l{left:0;} .rail.r{right:0;}
+  .railin{display:flex; flex-direction:column; align-items:center; gap:14px;
+          filter:drop-shadow(0 0 3px rgba(255,122,47,.45));
+          animation:figglow 3.4s ease-in-out infinite;}
+  .railtxt{font-weight:700; font-size:12px; letter-spacing:.22em; text-transform:uppercase;
+           color:#FFB27A; writing-mode:vertical-rl; text-orientation:mixed;
+           text-shadow:0 1px 0 #0B0F1A, 0 0 9px rgba(255,122,47,.4);}
+  .rail.l .railtxt{transform:rotate(180deg);}
+  .rail.r .railin{transform:scaleX(-1);}
+  .rail.r .railtxt{transform:scaleX(-1);}
+  @media (min-width:820px){ .rail{display:flex;} }
+  /* mobile footer spine */
+  .footspine{display:flex; align-items:center; justify-content:center; gap:16px;
+             margin:26px 0 6px; opacity:.9;
+             filter:drop-shadow(0 0 3px rgba(255,122,47,.4));
+             animation:figglow 3.4s ease-in-out infinite;}
+  .footspine .ft{font-weight:700; font-size:13px; letter-spacing:.2em; text-transform:uppercase;
+                 color:#FFB27A; text-shadow:0 1px 0 #0B0F1A, 0 0 9px rgba(255,122,47,.4);}
+  @media (min-width:820px){ .footspine{display:none;} }
+  /* runner hero */
+  .runner{pointer-events:none; line-height:0;}
+  .markrow{display:flex; align-items:center; gap:9px;}
+  .markrow svg{display:block;}
+  .runner svg{display:block;}
+  @keyframes figglow{
+    0%,100%{filter:drop-shadow(0 0 2px rgba(255,122,47,.5));}
+    50%{filter:drop-shadow(0 0 5px rgba(255,122,47,.75));}
+  }
+  .runner svg{animation:figglow 3.4s ease-in-out infinite;}
+  /* segment + card animations */
+  @keyframes segIn{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:translateY(0);}}
+  .animseg > *{animation:segIn 260ms cubic-bezier(.22,.9,.3,1) both;}
+  .animseg > *:nth-child(1){animation-delay:0ms;}
+  .animseg > *:nth-child(2){animation-delay:26ms;}
+  .animseg > *:nth-child(3){animation-delay:52ms;}
+  .animseg > *:nth-child(4){animation-delay:78ms;}
+  .animseg > *:nth-child(5){animation-delay:104ms;}
+  .animseg > *:nth-child(6){animation-delay:130ms;}
+  .animseg > *:nth-child(7){animation-delay:156ms;}
+  .animseg > *:nth-child(8){animation-delay:182ms;}
+  .animseg > *:nth-child(n+9){animation-delay:200ms;}
+  @keyframes tickPop{0%{transform:scale(1);}40%{transform:scale(1.35);}100%{transform:scale(1);}}
+  @keyframes cardFlash{0%{box-shadow:0 0 0 0 rgba(255,122,47,.55);}100%{box-shadow:0 0 0 14px rgba(255,122,47,0);}}
+  .ex.justdone{animation:cardFlash 480ms ease-out;}
+  .ex.justdone .tick{animation:tickPop 340ms cubic-bezier(.3,1.4,.5,1);}
+  @media (prefers-reduced-motion: reduce){
+    .runner svg,.animseg > *,.ex.justdone,.ex.justdone .tick{animation:none !important;}
+  }
+  @media (prefers-reduced-motion: no-preference){
+    .ex,.wk,.tab,.seg,.bar i{transition:background .12s ease,opacity .12s ease,color .12s ease,width .25s ease;}
+  }
+
+  /* ---------- journal + log sheet ---------- */
+  :root{ --warn:#FF4D6D; --warn-soft:#2A1420; }
+  .logbtn{margin-top:8px; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:14px; letter-spacing:.06em;
+          text-transform:uppercase; color:var(--amber); background:transparent; border:1px solid var(--line);
+          border-radius:8px; padding:6px 10px; min-height:32px; cursor:pointer;}
+  .logbtn.has{color:var(--ink); background:var(--card2); border-color:var(--amber);}
+  .logbtn.flag{color:var(--warn); border-color:var(--warn); background:var(--warn-soft);}
+  .sheetwrap{position:fixed; inset:0; z-index:150; background:rgba(5,8,16,.72); display:flex; align-items:flex-end; justify-content:center;}
+  .sheetwrap[hidden]{display:none;}
+  .sheet{width:100%; max-width:560px; max-height:90vh; overflow-y:auto; background:var(--card); border:1px solid var(--line);
+         border-radius:18px 18px 0 0; padding:16px 16px calc(20px + env(safe-area-inset-bottom));}
+  .sheet h3{margin:0 0 2px; font-family:'Barlow Condensed',sans-serif; font-size:22px; letter-spacing:.02em;}
+  .sheet .sub{color:var(--dim); font-size:13px; margin-bottom:12px;}
+  .sheet .fl{display:block; margin:14px 0 6px; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:14px;
+             letter-spacing:.1em; text-transform:uppercase; color:var(--amber);}
+  .sheet input[type=text], .sheet textarea{width:100%; box-sizing:border-box; background:var(--bg); color:var(--ink);
+             border:1px solid var(--line); border-radius:10px; padding:11px 12px; font-size:16px; font-family:inherit;}
+  .sheet textarea{min-height:64px; resize:vertical;}
+  .chips2{display:flex; flex-wrap:wrap; gap:6px;}
+  .c2{flex:0 0 auto; min-width:42px; min-height:42px; padding:0 10px; border-radius:10px; border:1px solid var(--line);
+      background:var(--bg); color:var(--ink); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; cursor:pointer;}
+  .c2.on{background:var(--accent); border-color:var(--accent); color:#0B0F1A;}
+  .c2.bad.on{background:var(--warn); border-color:var(--warn); color:#0B0F1A;}
+  .c2.wide{font-size:16px; padding:0 12px;}
+  .sheet .hint{font-size:12.5px; color:var(--dim); margin-top:6px;}
+  .sheet .hint button{background:none; border:0; color:var(--accent); font:inherit; text-decoration:underline; padding:0 0 0 4px; cursor:pointer;}
+  .warnbox{margin-top:12px; padding:10px 12px; border-radius:10px; border:1px solid var(--warn); background:var(--warn-soft);
+           color:var(--ink); font-size:13.5px;}
+  .okbox{margin-top:12px; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:var(--bg);
+         color:var(--dim); font-size:13px;}
+  .sheetbtns{display:flex; gap:8px; margin-top:16px; position:sticky; bottom:-20px; padding:12px 0 4px; background:linear-gradient(to top,var(--card) 75%,rgba(18,26,44,0));}
+  .btn{flex:1; min-height:46px; border-radius:12px; border:1px solid var(--line); background:var(--card2); color:var(--ink);
+       font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; letter-spacing:.06em; text-transform:uppercase; cursor:pointer;}
+  .btn.pri{background:var(--accent); border-color:var(--accent); color:#0B0F1A;}
+  .btn.sm{flex:0 0 auto; padding:0 14px;}
+  .jnav{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:6px 0 12px;}
+  .jnav .rng{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:20px; text-align:center; flex:1;}
+  .jnav .rng small{display:block; font-weight:500; font-size:12px; color:var(--dim); letter-spacing:.08em; text-transform:uppercase;}
+  .jnav button{min-width:44px; min-height:44px; border-radius:10px; border:1px solid var(--line); background:var(--card);
+               color:var(--ink); font-size:20px; cursor:pointer;}
+  .jnav button:disabled{opacity:.3; cursor:default;}
+  .tiles{display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:12px;}
+  .tile{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 4px; text-align:center;}
+  .tile b{display:block; font-family:'Barlow Condensed',sans-serif; font-size:24px; color:var(--accent);}
+  .tile.bad b{color:var(--warn);}
+  .tile span{font-size:10.5px; color:var(--dim); letter-spacing:.06em; text-transform:uppercase;}
+  .jday{margin:14px 0 6px; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px; letter-spacing:.06em;
+        text-transform:uppercase; color:var(--amber);}
+  .jday small{color:var(--dim); font-weight:500; margin-left:6px;}
+  .jent{background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; margin-bottom:6px;}
+  .jent.flag{border-color:var(--warn); background:var(--warn-soft);}
+  .jent .n{font-weight:600; font-size:15px;}
+  .jent .m{font-size:13px; color:var(--dim); margin-top:2px;}
+  .jent .m b{color:var(--ink); font-weight:600;}
+  .jent .m .bad{color:var(--warn); font-weight:600;}
+  .jent .q{font-size:13px; margin-top:4px; font-style:italic;}
+  .jempty{color:var(--dim); text-align:center; padding:28px 12px;}
+  .jacts{display:flex; gap:8px; margin:16px 0 8px;}
+</style>
+</head>
+<body>
+<header>
+  <div class="brandwrap"><div class="brand">
+    <h1 class="ttl">Spine-Safe<br>Strength Rehab<br><span>Phase IV</span></h1>
+    <div class="sub" id="todayLabel"></div>
+  </div>
+  <div class="epbanner">
+    <div class="rule t"></div>
+    <div class="ep">Evolution<br>Performance Training</div>
+    <div class="by">by Luke Abercrombie</div>
+    <div class="rule b"></div>
+  </div>
+  <div class="runner" id="runner"></div></div>
+  <div class="weekbar">
+    <div class="lbl">Week</div>
+    <div class="weeks" id="weeks"></div>
+  </div>
+  <div class="phaselbl" id="phaseLbl"></div>
+  <div class="tabs" id="tabs"></div>
+</header>
+<div class="rail l"><div class="railin" id="railL"></div></div>
+<div class="rail r"><div class="railin" id="railR"></div></div>
+<main id="main"></main>
+<div class="bottombar">
+  <div class="prog">
+    <div class="lab" id="progLab">—</div>
+    <div class="bar"><i id="progFill"></i></div>
+  </div>
+  <button class="timerbtn" id="timerBtn" onclick="timerTap()">Rest 90s</button>
+</div>
+<div id="sheet" class="sheetwrap" hidden onclick="if(event.target===this)closeLog()"><div class="sheet" id="sheetBody"></div></div>
+<script>
+
+
+
+const SPINE_ANAT=`<svg width="54" height="248" viewBox="0 0 62 272" fill="var(--accent)" aria-hidden="true"><rect x="35.7" y="14.0" width="6.2" height="4.0" rx="1.7"/><path d="M35.7 14.6 L28.2 17.9 L30.8 19.1 L35.7 17.7 Z"/><rect x="37.5" y="25.8" width="6.5" height="4.1" rx="1.7"/><path d="M37.5 26.4 L29.8 29.7 L32.4 30.9 L37.5 29.6 Z"/><rect x="38.7" y="37.6" width="6.8" height="4.2" rx="1.8"/><path d="M38.7 38.2 L30.8 41.5 L33.4 42.7 L38.7 41.5 Z"/><rect x="39.0" y="49.3" width="7.1" height="4.3" rx="1.8"/><path d="M39.0 49.9 L31.0 53.3 L33.6 54.5 L39.0 53.3 Z"/><rect x="38.4" y="61.1" width="7.4" height="4.4" rx="1.9"/><path d="M38.4 61.7 L30.2 65.2 L32.8 66.4 L38.4 65.2 Z"/><rect x="37.0" y="72.9" width="7.7" height="4.5" rx="1.9"/><path d="M37.0 73.5 L28.6 77.0 L31.2 78.2 L37.0 77.1 Z"/><rect x="35.0" y="84.7" width="8.0" height="4.6" rx="1.9"/><path d="M35.0 85.3 L26.4 88.8 L29.0 90.0 L35.0 89.0 Z"/><rect x="32.6" y="96.4" width="8.3" height="4.7" rx="2.0"/><path d="M32.6 97.0 L23.9 100.6 L26.5 101.8 L32.6 100.9 Z"/><rect x="30.1" y="108.2" width="8.6" height="4.8" rx="2.0"/><path d="M30.1 108.8 L21.2 112.5 L23.8 113.7 L30.1 112.8 Z"/><rect x="27.9" y="120.0" width="8.9" height="5.0" rx="2.1"/><path d="M27.9 120.6 L18.8 124.3 L21.4 125.5 L27.9 124.7 Z"/><rect x="26.2" y="131.8" width="9.2" height="5.1" rx="2.1"/><path d="M26.2 132.4 L16.9 136.1 L19.5 137.3 L26.2 136.5 Z"/><rect x="25.2" y="143.6" width="9.5" height="5.2" rx="2.2"/><path d="M25.2 144.2 L15.7 147.9 L18.3 149.1 L25.2 148.4 Z"/><rect x="25.1" y="155.3" width="9.8" height="5.3" rx="2.2"/><path d="M25.1 155.9 L15.4 159.7 L18.0 160.9 L25.1 160.3 Z"/><rect x="25.8" y="167.1" width="10.1" height="5.4" rx="2.3"/><path d="M25.8 167.7 L16.0 171.6 L18.6 172.8 L25.8 172.2 Z"/><rect x="27.4" y="178.9" width="10.4" height="5.5" rx="2.3"/><path d="M27.4 179.5 L17.4 183.4 L20.0 184.6 L27.4 184.1 Z"/><rect x="29.5" y="190.7" width="10.7" height="5.6" rx="2.3"/><path d="M29.5 191.3 L19.3 195.2 L21.9 196.4 L29.5 196.0 Z"/><rect x="31.9" y="202.4" width="11.0" height="5.7" rx="2.4"/><path d="M31.9 203.0 L21.6 207.0 L24.2 208.2 L31.9 207.8 Z"/><rect x="34.4" y="214.2" width="11.3" height="5.8" rx="2.4"/><path d="M34.4 214.8 L23.9 218.9 L26.5 220.1 L34.4 219.7 Z"/><rect x="36.5" y="226.0" width="11.6" height="5.9" rx="2.5"/><path d="M36.5 226.6 L25.8 230.7 L28.4 231.9 L36.5 231.6 Z"/><path d="M31 232c7-1 13 2 15 8 2 7-1 14-7 18-4 3-9 3-13 1-3-2-4-6-2-9l3-5c1-2 2-5 1-7z"/><path d="M24 258c4 3 9 4 13 2 2-1 4 1 3 3-2 4-7 6-12 5-4-1-7-4-7-8 0-2 2-3 3-2z"/></svg>`;
+const LOTUS=`<svg width="46" height="46" viewBox="0 0 120 120" fill="var(--accent)" aria-hidden="true">
+ <!-- hair bun -->
+ <ellipse cx="60" cy="17" rx="8" ry="7"/>
+ <!-- head -->
+ <ellipse cx="60" cy="34" rx="13.5" ry="15"/>
+ <!-- neck -->
+ <rect x="54" y="45" width="12" height="9" rx="4"/>
+ <!-- torso: shoulders taper to waist -->
+ <path d="M60 50c10 0 19 5 22 14l5 20c1 5-2 9-7 9H40c-5 0-8-4-7-9l5-20c3-9 12-14 22-14z"/>
+ <!-- arms resting to knees -->
+ <path d="M37 66c-7 3-12 9-14 17l-3 12c-1 4 2 7 6 6l8-2 3-12 6-16z"/>
+ <path d="M83 66c7 3 12 9 14 17l3 12c1 4-2 7-6 6l-8-2-3-12-6-16z"/>
+ <!-- hands, mudra -->
+ <path d="M17 92c-4-1-8 0-11 3-2 2-1 4 1 4l6 1 3 4c2 2 5 1 6-1l2-5z"/>
+ <path d="M103 92c4-1 8 0 11 3 2 2 1 4-1 4l-6 1-3 4c-2 2-5 1-6-1l-2-5z"/>
+ <!-- crossed legs base -->
+ <ellipse cx="60" cy="97" rx="45" ry="16"/>
+ <!-- feet tucked -->
+ <path d="M46 89c5-4 12-6 19-6s14 2 19 6c2 2 1 5-2 5H48c-3 0-4-3-2-5z"/>
+ <!-- lower base -->
+ <path d="M60 108c9 0 17 2 22 5 2 1 1 4-2 4H40c-3 0-4-3-2-4 5-3 13-5 22-5z"/>
+</svg>`;
+
+
+
+
+
+
+
+/* ---------- spine graphics ---------- */
+const SPINE_ICON=(w=22,h=54,op=1)=>`<svg width="${w}" height="${h}" viewBox="0 0 22 54" fill="none" style="opacity:${op}">
+<path d="M11 2v50" stroke="var(--accent)" stroke-width="1.2" stroke-linecap="round"/>
+${[6,13,20,27,34,41,48].map((y,i)=>{const r=3.1+i*0.28;return `<rect x="${11-r}" y="${y-2.1}" width="${r*2}" height="4.2" rx="1.6" fill="var(--accent)"/>`}).join("")}
+</svg>`;
+
+const SPINE_VERT=`<svg class="vert" width="9" height="9" viewBox="0 0 10 10" fill="none">
+<rect x="1" y="3" width="8" height="4" rx="1.6" fill="var(--accent)"/></svg>`;
+
+const SPINE_WIDE=`<svg width="120" height="16" viewBox="0 0 120 16" fill="none">
+<path d="M4 8h112" stroke="var(--accent)" stroke-width="1" stroke-linecap="round" stroke-dasharray="1 5"/>
+<rect x="52" y="4.5" width="7" height="7" rx="2" fill="var(--accent)"/>
+<rect x="62" y="5.5" width="6" height="5" rx="1.8" fill="var(--accent)"/>
+<rect x="43" y="5.5" width="6" height="5" rx="1.8" fill="var(--accent)"/></svg>`;
+
+const SPINE_DISC=`<svg width="30" height="30" viewBox="0 0 30 30" fill="none">
+<rect x="6" y="4" width="18" height="6" rx="2.4" fill="var(--accent)" opacity=".9"/>
+<rect x="5" y="12" width="20" height="6" rx="2.6" fill="var(--accent)"/>
+<rect x="6" y="20" width="18" height="6" rx="2.4" fill="var(--accent)" opacity=".9"/></svg>`;
+
+
+/* ================= PHASE IV PROGRAM DATA ================= */
+const WEEKS=["1","2","3","4","5","6","7"];
+const WEEK_PHASE=["Learn","Learn","Build","Build","Peak","Peak","Deload"];
+
+/* automatic deload: roughly half the sets */
+function dl(rx){
+  let m=rx.match(/^(\d+) (×|rd:)(.*)$/);
+  if(m){ const n=Math.max(1,Math.round(parseInt(m[1])/2)); return n+" "+m[2]+m[3]; }
+  m=rx.match(/^(\d+) rounds?$/);
+  if(m){ const n=Math.max(1,Math.round(parseInt(m[1])/2)); return n+(n===1?" round":" rounds"); }
+  return rx;
+}
+/* X(id,name,dose,cue,{p:[wk1-2,wk3-4,wk5-6], dl:"deload", flat:true}) */
+function X(id,nm,rx,cue,o){ o=o||{};
+  const p=o.p||[rx,rx,rx];
+  const d=(o.dl!==undefined)?o.dl:(o.flat?rx:dl(rx));
+  return {id:id,nm:nm,w:[p[0],p[0],p[1],p[1],p[2],p[2],d],cue:cue||""};
+}
+const F=(id,nm,rx,cue)=>X(id,nm,rx,cue,{flat:true});
+const B=(h,items)=>({h:h,items:items});
+
+/* ---------- PREHAB: split upper / lower (no deload cut) ---------- */
+const JOINTS=B("Start · Joint rotations",[
+  F("J1","Joint Rotations","5–8 circles","Each way: neck, shoulders + arms, wrists, hips, knees, ankles. No big trunk circles")]);
+const PREHAB_UP=[ JOINTS,
+ B("Upper prehab · 2 rounds",[
+  F("PU1","Cat-Cow","10","Gentle range, don't force the ends"),
+  F("PU2","Yoga Ball Rotations","8 ea side","Upper back on the ball, hips bridged level. Turn from the upper back, slow and short of end range"),
+  F("PU3","Banded Superman Scap Retraction","12","Prone, chest barely off the floor. Squeeze the blades — upper back only"),
+  F("PU4","Band Pull-Apart","15","Arms straight, ribs down, squeeze the blades at the end"),
+  F("PU5","Banded External Rotation","12 ea","Elbow pinned to the side, rotate out slowly"),
+  F("PU6","Glute Bridge","10 · 3s hold","Ribs down, tuck the pelvis — squeeze the glutes, don't arch"),
+  F("PU7","Dead Bug","6 ea side","Low back stays flat, slow exhale on each reach")])
+];
+const PREHAB_LO=[ JOINTS,
+ B("Lower prehab · 2 rounds",[
+  F("PL1","Cat-Cow","10","Gentle range, don't force the ends"),
+  F("PL2","Stir the Pot","5 ea direction","Forearms on the ball, feet wide. Small slow circles — hips and low back completely still"),
+  F("PL3","Weighted Reverse Plank on Yoga Ball","30s","Plate across the hips. Straight line — no sagging, no overarching"),
+  F("PL4","Side Plank Hip Abduction","10 ea","Right side first. Hips stacked, top leg slightly behind you, lead with the heel"),
+  F("PL5","Lateral Band Walks","10 steps ea way","Stay low, toes forward, tension the whole time"),
+  F("PL6","4-Way Bear Crawl","6 steps ea direction","Knees an inch off the floor, back flat, slow steps — hips don't sway"),
+  F("PL7","Yoga Ball Leg Extension","8 ea","Low back flat throughout")])
+];
+
+/* ---------- REHAB: stretching + mobility, split upper / lower ---------- */
+const REHAB_UP=[
+ B("Upper rehab · stretch + mobility",[
+  F("RU1","Child's Pose — 3 directions","30s ea","Center, then hands left, then right. A side stretch, not a twist"),
+  F("RU2","Doorway Pec Stretch","2 × 30s ea","Forearm at shoulder height, step through gently. Ribs down, no low-back arch"),
+  F("RU3","Lat Stretch on Bench or Ball","2 × 30s ea","Sink the chest down and back, tailbone slightly tucked"),
+  F("RU4","World's Greatest Stretch","2 × 5 ea","Slow. Turn from the upper back, short of end range — skip the twist if it brings on symptoms"),
+  F("RU5","Hip CARs","2 × 3–5 ea direction","Biggest slow circle the hip allows — pelvis and low back stay still"),
+  F("RU6","Bench Glute Stretch","2 × 30s ea","Shin across the bench, hinge from the hips with a long back. Gentle"),
+  F("RU7","TRX Calf / Achilles Stretch","2 × 30s ea","Right first. Straight knee, then slightly bent")])
+];
+const REHAB_LO=[
+ B("Lower rehab · stretch + mobility",[
+  F("RL1","Child's Pose — 3 directions","30s ea","Center, then hands left, then right. A side stretch, not a twist"),
+  F("RL2","Supine Quad Stretch","2 × 30s ea","Heel toward the glute, knee pointing down. Ribs down, low back flat"),
+  F("RL3","Frog Stretch","2 × 30s","Knees wide, rock back gently. Brace so the low back doesn't sag"),
+  F("RL4","3-Way Supine Banded Hamstring Stretch","30s × 3 ea leg","Straight up, across, out. Knee soft, foot relaxed — stop at the first tingle"),
+  F("RL5","Hip 90/90 + Hip Lift","2 × 5 ea · 3s hold","Squeeze the back leg's glute and lift. Ribs down — the lift comes from the hip"),
+  F("RL6","Seiza / Kiza Rocks","2 × 30–45s","Pad under the knees. Feet flat, then toes tucked — rock back gently"),
+  F("RL7","Thoracic Rotations","2 × 8 ea","Side-lying, knees stacked. Turn from the upper back, slow, short of end range")])
+];
+
+/* ---------- LIFT DAYS ---------- */
+const FLOW_UP="10' flat walk → Joint rotations → Upper prehab → Lift → 10' incline walk → Upper rehab";
+const FLOW_LO="10' flat walk → Joint rotations → Lower prehab → Lift → 10' stair stepper → Lower rehab";
+const DAYS={
+ mon:{label:"Monday",tag:"Lower Body",kind:"lower",segs:["prehab","lift","rehab"],flow:FLOW_LO,
+  note:"Right side first on every single-leg set, plus one extra right set on the split squat. Back extension stops at the first hint of pain.",
+  lift:[
+   B("Block 1 · Primer",[
+    X("1A","Low Box Jump, step down","3 × 3","Quiet landing, step down — never jump down"),
+    X("1B","Loaded Knee-to-Wall Ankle Stretch","2 × 10 ea","Knee drives over the toes, heel stays down",{flat:true}),
+    X("1C","Banded Hip Flexor March","2 × 12 ea","Tall, ribs down, knee to hip height")]),
+   B("Block 2 · Single-leg strength",[
+    X("2A","RFE Split Squat — forward lean, DBs","4 × 6–8 ea + 1 R","Right first, extra set on the right. Long stride, slight forward lean for the glutes"),
+    X("2B","Cable Pull-Through","3 × 10","Hips back, flat back, snap the hips through — no low-back arch at the top"),
+    X("2C","SL 45° Back Extension (bodyweight)","3 × 6 ea","Right first. Free leg hangs back, hinge from the hip, rise to body level only. Stop at the first hint of pain")]),
+   B("Block 3 · Hips, glutes + calves",[
+    X("3A","Weighted Belt Marches","4 × 30s","Tall torso, knee to hip height, no side-to-side sway"),
+    X("3B","Hip Thrust","4 × 8","Ribs down at the top — finish with the glutes, not a back arch"),
+    X("3C","Standing SL Calf Raise + Tib Raise","3 × 10 ea + 15","Right first. Full range, 3-count squeeze at the top")]),
+   B("Block 4 · Back + core + hinge",[
+    X("4A","Jefferson Curl (light)","3 × 6 · 5–10 lb","Slow, one segment at a time, comfortable range. Stop at the first hint of pain"),
+    X("4B","RKC Plank","3 × 30s","Squeeze glutes and quads, pull elbows to toes"),
+    X("4C","Seated Good Morning","3 × 8","Start with an empty or light bar. Hinge from the hips, back flat. Stop if anything travels down the leg")]),
+   B("Block 5 · Adductors, outer hip + neck",[
+    X("5A","Short-Lever Copenhagen","2 × 20s ea","Knee on the bench, hips in line"),
+    X("5B","Reverse Copenhagen","2 × 20s ea","Right first. Hips stacked, body in a straight line"),
+    X("5C","4-Way Neck","2 × 10 ea direction","Slow, no jerking at end range")])
+  ]},
+ wed:{label:"Wednesday",tag:"Upper Body",kind:"upper",segs:["prehab","lift","rehab"],flow:FLOW_UP,
+  note:"No bench today — bench lives on Sunday. Rotation stays controlled and light while the back settles; watch Thursday-morning stiffness.",
+  lift:[
+   B("Block 1 · Power + pull",[
+    X("1A","Kneeling MB Chest Pass","4 × 5","Max intent, full reset between throws"),
+    X("1B","Pull-Ups","4 × 6","Full dead hang between reps. Add weight once 4 × 6 is easy"),
+    X("1C","Banded Split-Stance Row","4 × 6 ea","Hips and shoulders square, row without twisting")]),
+   B("Block 2 · Rotation + pressing",[
+    X("2A","Low-to-High Banded Rotation","3 × 10 ea","Light band, controlled. Pivot the back foot, turn from hips + upper back. Stop at any symptom"),
+    X("2B","Barbell Iso Press — low position","5 × 3 × 5s","Pins just above the chest, push into the bar at 80–90% for 5s"),
+    X("2C","Bottoms-Up KB Press","3 × 6 ea","Grip hard, ribs down, no lean back")]),
+   B("Block 3 · Dips + shoulders",[
+    X("3A","Weighted Dips","5 × 5","Upper arm to parallel, chest up. Add load slowly"),
+    X("3B","Chest-Supported Rear Delt Raise","3 × 15","Light, squeeze at the top"),
+    X("3C","Banded Shrugs","3 × 15 · 2s hold","Straight up, no rolling")]),
+   B("Block 4 · Back + core",[
+    X("4A","GHD Iso Hold + Alternating DB Rows","3 × 6 ea arm","Hold at parallel, never above. Light DBs, shoulders and hips square. Stop at the first hint of pain"),
+    X("4B","Weighted Reverse Squat","3 × 12","Controlled reps, ribs down")]),
+   B("Block 5 · Forearms + arms",[
+    X("5A","Seated Wrist Curl + Reverse Wrist Curl","2 × 15 ea","Back to back. Reverse curl lighter"),
+    X("5B","EZ-Bar Curl","3 × 10","Elbows still, no swing"),
+    X("5C","Rope Pushdown","3 × 12","Ribs down, don't lean in")])
+  ]},
+ thu:{label:"Thursday",tag:"Lower Body",kind:"lower",segs:["prehab","lift","rehab"],flow:FLOW_LO,
+  note:"Hinge + single-leg day, no impact. Log both legs' weights on the isolation work so you can track the right-left gap.",
+  lift:[
+   B("Block 1 · Primer",[
+    X("1A","Wedge Bent-Knee Dorsiflexion Stretch","3 × 30s ea","Heel down, ball of the foot on the wedge, drive the bent knee forward",{flat:true}),
+    X("1B","Banded Plantar Flexion Tantrums","6 × 10s ea foot","As fast as you can against the band. Alternate feet, right first"),
+    X("1C","Suitcase Carry","3 × 30s ea","Stand tall, no lean toward or away from the weight"),
+    X("1D","Hamstring Tantrums","3 × 10s","Face down, hips pressed into the floor. Kick heels to glutes as fast as you can, alternating. Stop if anything travels down the leg")]),
+   B("Block 2 · Hinge + single leg",[
+    X("2A","Landmine B-Stance RDL","3 × 8 ea + 1 R","Right first, extra set on the right. Hinge to a hamstring stretch, back flat — stop if anything travels down the leg"),
+    X("2B","Step-Up","3 × 8 ea","Drive through the front heel, no push off the back foot"),
+    X("2C","Landmine Skater Squat","3 × 6 ea","Bar at the chest, back knee to a pad, chest up")]),
+   B("Block 3 · Sled + calves",[
+    X("3A","Sled Push","4 × 20yd","Forward lean, flat back, drive through the balls of the feet"),
+    X("3B","Sled Pull","4 × 20yd","Walking backward, chest tall"),
+    X("3C","Seated SL Calf Raise + Tib Raise","3 × 12 ea + 15","Right first. Knee bent, 3-count squeeze at the top")]),
+   B("Block 4 · Back + hinge",[
+    X("4A","GHD Back Extension, 3-way (bodyweight)","3 × 8 ea direction · 5s hold","Straight, then angled left and right. Rise to body level only, angled reps smaller. Stop at the first hint of pain"),
+    X("4B","Banded Pallof Press with Plate","3 × 8 ea side","Press straight out, resist the twist"),
+    X("4C","Seated Good Morning","3 × 8","Start with an empty or light bar. Hinge from the hips, back flat. Stop if anything travels down the leg")]),
+   B("Block 5 · Legs + neck",[
+    X("5A","SL Hamstring Curl","2 × 10 ea","Right first. Log both sides"),
+    X("5B","SL Quad Extension","2 × 10 ea","Right first. Log both sides"),
+    X("5C","4-Way Neck","2 × 10 ea direction","Slow, no jerking at end range")])
+  ]},
+ sat:{label:"Saturday",tag:"Power + Carries",kind:"lower",segs:["prehab","lift","rehab"],flow:FLOW_LO,
+  note:"Every power rep fast and crisp — stop the set when speed drops, rest 60–90s. Keep upper power short so Sunday's bench stays fresh. Rotation throw and swings: stop at any symptom.",
+  lift:[
+   B("Block 1 · Carries",[
+    X("1A","KB Farmer Carry","3 × 40yd","Moderate load — a loaded warm-up, not a grind"),
+    X("1B","Double KB Front-Rack Carry","3 × 30s","Ribs down, tall"),
+    X("1C","KB Halo","3 × 10 ea direction","Ribs down, slow circles, no low-back arch")]),
+   B("Block 2 · Lower power",[
+    X("2A","Low-Amplitude Pogo Hops","3 × 10","Small, quiet, springy"),
+    X("2B","Low Box Jump, step down","3 × 3","Quiet landing, step down"),
+    X("2C","Lateral Bound to Stick","3 × 3 ea","Right first. Low and quiet, hold the landing")]),
+   B("Block 3 · Upper power",[
+    X("3A","Plyo Push-Up","3 × 4","Hips never sag. Cut this first if bench feels flat"),
+    X("3B","Split-Stance MB Rotation Throw","3 × 5 ea","Light ball, 60–70% speed to start. Hips drive, low back braced. Stop at any back or leg symptom"),
+    X("3C","Explosive Banded Hinge Row","3 × 6 ea","Flat-back hinge, soft knees. Arms snap the row, trunk stays still. Stand up between sets"),
+    X("3D","Explosive Archer Push-Up","3 × 6 alternating","Shift to one hand and drive up, other arm long")]),
+   B("Block 4 · Hinge power",[
+    X("4A","Banded Pull-Through","3 × 10","Groove the hinge before the swing"),
+    X("4B","KB Swing (dead-stop)","3 × 6","Bell down between reps. Hip snap, flat back, no rounding on the backswing"),
+    X("4C","Body Fold (5 lb)","2 × 10","Slow, comfortable range only. Stop at the first hint of pain")]),
+   B("Block 5 · Back + core + hips",[
+    X("5A","45° Back Extension (bodyweight)","3 × 10","Rise to body level only. Stop at the first hint of pain"),
+    X("5B","4-Way Bear Crawl","3 rounds × 10 steps ea direction","Knees an inch off the floor, back flat, hips don't sway"),
+    X("5C","Explosive Banded Standing Hip Abduction / Adduction","2 × 10 ea way","Each leg, out then in. Snap out, control the return. Pelvis level, trunk still")])
+  ]},
+ sun:{label:"Sunday",tag:"Bench Day",kind:"upper",segs:["prehab","lift","rehab"],flow:FLOW_UP,
+  note:"Ramp up through 4–5 warm-up sets first — they don't count. Rest 3–4 min between bench sets, with the face pull and external rotation between them. Bar speed ends the day.",
+  lift:[
+   B("Block 1 · Bench — rest 3–4 min",[
+    X("1A","Bench Press","7 × 3 · RPE 7–8","Feet flat, ribs down, hips glued. Every rep fast — if bar speed slows sharply, that's your top set",
+      {p:["7 × 3 · RPE 7–8","7 × 2 · RPE 8","6 × 1 · RPE 8–9"],dl:"3 × 3 · RPE 6, light"}),
+    X("1B","Face Pull","3 × 15","Between bench sets. Light"),
+    X("1C","Banded 90/90 External Rotation","3 × 10","Between bench sets. Elbow stays at shoulder height")]),
+   B("Block 2 · Push + pull",[
+    X("2A","TRX Suspended Push-Up on KBs","4 × 12","Feet in the straps, hands on the KB handles. Straight plank, no hip sag"),
+    X("2B","Weighted Pull-Ups","4 × 6","Full dead hang between reps")]),
+   B("Block 3 · Chest, back + shoulders",[
+    X("3A","Cable Fly","3 × 12","Soft elbows, squeeze at the middle"),
+    X("3B","Kelso Shrug into Chest-Supported Row","3 × 6 + 6","Chest on the bench: 6 straight-arm squeezes, then 6 rows"),
+    X("3C","Split-Stance KB Shoulder Press (band under opposite foot)","3 × 8 ea","Moderate KB. Squeeze the back-leg glute, ribs down — no leaning back to finish the press")]),
+   B("Block 4 · Arms + row",[
+    X("4A","DB Curl","3 × 10","Elbows still"),
+    X("4B","Overhead Rope Extension","3 × 12","Ribs down, don't arch for the stretch"),
+    X("4C","Split-Stance Cable Row","3 × 6 ea","Hips square, row without twisting")]),
+   B("Block 5 · Forearms + core",[
+    X("5A","Seated Wrist Curl + Reverse Wrist Curl","2 × 15 ea","Back to back. Reverse curl lighter"),
+    X("5B","RML Plank","3 × 30s ea position","Right side, middle front, left side, back to back")])
+  ]}
+};
+/* weeks 1–2: blocks 4 and 5 run 2 sets instead of 3 (add the 3rd set back in week 3) */
+Object.keys(DAYS).forEach(k=>DAYS[k].lift.forEach((b,bi)=>{ if(bi<3) return;
+  b.items.forEach(it=>{ for(const wi of [0,1]){ it.w[wi]=it.w[wi].replace(/^3 ×/,"2 ×"); } }); }));
+const TABS=[{id:"mon",nm:"Mon"},{id:"tue",nm:"Tue"},{id:"wed",nm:"Wed"},{id:"thu",nm:"Thu"},{id:"fri",nm:"Fri"},{id:"sat",nm:"Sat"},{id:"sun",nm:"Sun"},{id:"log",nm:"Journal"},{id:"info",nm:"Info"}];
+const SEGNAMES={prehab:"Prehab",lift:"Lift",rehab:"Rehab",tat:"TAT"};
+/* ---------- block-level spine rules ---------- */
+const BLOCK_TIPS={
+ "Start · Joint rotations":"Slow circles to wake every joint up. No big trunk or waist circles.",
+ "Upper prehab · 2 rounds":"Shoulders and upper back ready to press — spine stays quiet.",
+ "Lower prehab · 2 rounds":"Glutes awake and trunk braced before anything single-leg or explosive.",
+ "Upper rehab · stretch + mobility":"Mild pull, never pain. Anything into the glute or leg — back off.",
+ "Lower rehab · stretch + mobility":"Mild pull, never pain. Keep the hamstring and glute stretches gentle while the nerve settles.",
+ "Block 1 · Primer":"Wake the feet, ankles and hips before the heavy work.",
+ "Block 2 · Single-leg strength":"Right leg first, every set. The left only matches what the right completes.",
+ "Block 3 · Hips + glutes":"Glutes finish every rep — not the low back.",
+ "Block 4 · Back + core + hinge":"Jefferson curl light and slow, then the plank and good morning. Back work stops at the first hint of pain.",
+ "Block 5 · Adductors, outer hip + neck":"Inner thigh, then outer hip. Right side first, hips stacked.",
+ "Block 3 · Hips, glutes + calves":"Glutes finish every rep — not the low back. Calves right side first.",
+ "Block 1 · Power + pull":"Power first while you're fresh. Full reset between throws.",
+ "Block 2 · Rotation + pressing":"Rotation light and controlled while the back settles. Iso press is max effort into the pins.",
+ "Block 3 · Dips + shoulders":"Dips to parallel only. Add load slowly.",
+ "Block 4 · Back + core":"Hardest back work of the week — light DBs, hold at parallel, never above.",
+ "Block 5 · Forearms + arms":"Grip and arms — strict reps, first to cut on a tight morning.",
+ "Block 2 · Hinge + single leg":"Hinge to a hamstring stretch, not a rounded back. Right first, plus one extra right set.",
+ "Block 3 · Sled + calves":"The sled loads the legs with nothing on the spine — push hard.",
+ "Block 4 · Back + hinge":"Body-level on the GHD, resist the twist on the Pallof, hinge from the hips on the good morning.",
+ "Block 5 · Legs + neck":"Isolation shows the right-left gap — log both sides. Neck slow, no jerking.",
+ "Block 1 · Carries":"Loaded warm-up. Moderate weights so the power work stays fast.",
+ "Block 2 · Lower power":"Quiet landings. If you can hear it, it was too much force.",
+ "Block 3 · Upper power":"Short and crisp — Sunday's bench needs these muscles fresh.",
+ "Block 4 · Hinge power":"Groove the hinge, then swing. Body fold stays light and slow.",
+ "Block 5 · Back + core + hips":"Bodyweight extension, then the crawl and hip snaps — quality reps.",
+ "Block 1 · Bench — rest 3–4 min":"Heavy and fast. Feet flat, ribs down, hips glued. Bar speed ends the day.",
+ "Block 2 · Push + pull":"Plank stays straight on the TRX push-up. Dead hang between pull-ups.",
+ "Block 3 · Chest, back + shoulders":"Supported rows, braced pressing — no leaning back.",
+ "Block 4 · Arms + row":"Strict reps. Hips square on the row.",
+ "Block 5 · Forearms + core":"Grip, then the plank circuit. No loaded flexion today — Monday's back work is next."
+};
+
+/* ---------- per-exercise spine-safety tips (first match wins: specific → general) ---------- */
+const EX_TIPS_NEW=[
+ ["Explosive Banded Hinge Row","Hips hold the hinge, not the low back. Stand up between sets."],
+ ["Split-Stance KB Shoulder Press","Back-leg glute on, ribs down. If the low back arches to finish, it's too heavy."],
+ ["SL 45° Back Extension","One leg at a time — hinge from the hip, body level at the top, never above."],
+ ["Hamstring Tantrums","Hips stay pinned to the floor — speed comes from the knees, not a low-back arch."],
+ ["Seated Good Morning","Hips hinge, spine stays long. Light bar — swap for a band or chest-held plate if the leg talks."],
+ ["GHD Back Extension, 3-way","Rise to body level, never above. Angled reps smaller. Stop at the first hint of pain."],
+ ["RFE Split Squat — forward lean","Slight forward lean from the hips with a flat back — that's what shifts the work to the glute. Load in the hands, never on the spine."],
+ ["Kneeling MB Chest Pass","Tall kneeling, ribs down. Arms and chest throw — the trunk stays braced."],
+ ["Split-Stance Cable Row","Hips and shoulders square. The row moves, the trunk doesn't twist."],
+ ["Banded Split-Stance Row","Hips and shoulders square. The row moves, the trunk doesn't twist."],
+ ["Reverse Copenhagen","Outer hip and lateral core — body in one straight line, hips stacked."],
+ ["Joint Rotations","Slow and smooth. Circles, not swings."],
+ ["Band Pull-Apart","Ribs down, arms long. Squeeze the blades, don't shrug."],
+ ["Banded External Rotation","Elbow pinned, slow out and back. Small muscles — light band."],
+ ["Banded 90/90 External Rotation","Elbow stays level with the shoulder. Light band, slow lowering."],
+ ["Glute Bridge","Tuck the pelvis first. Stop at neutral — squeeze, don't arch."],
+ ["Stir the Pot","Small circles. If the hips sway or the low back sags, shrink the circle."],
+ ["Lateral Band Walks","Stay low, toes forward, tension never drops."],
+ ["Doorway Pec Stretch","Ribs down. If the low back arches, step through less."],
+ ["Lat Stretch","Tailbone slightly tucked so the stretch stays in the lat, not the low back."],
+ ["World's Greatest Stretch","Turn from the upper back, slow. Skip the twist if it brings on symptoms."],
+ ["Hip CARs","Only the hip moves. If the pelvis or back moves, the circle is too big."],
+ ["Bench Glute Stretch","Hinge from the hips with a long back. Gentle — no rounding."],
+ ["TRX Calf","Heel down. Straight knee for the calf, bent knee for the soleus."],
+ ["Hip 90/90 + Hip Lift","The lift comes from the back leg's glute, not a low-back arch."],
+ ["Seiza / Kiza","Pad under the knees. Rock back gently — feet and toes, not knees, should feel it."],
+ ["Thoracic Rotations","Knees stacked so the pelvis stays locked. Upper back turns, short of end range."],
+ ["Knee-to-Wall","Heel stays down, knee tracks over the second toe."],
+ ["Dorsiflexion Stretch","Heel stays down, bent knee drives forward over the toes."],
+ ["Plantar Flexion Tantrums","Fast and snappy against the band. Seated — zero load on the spine."],
+ ["Cable Pull-Through","Hips back, flat back, snap the hips through. Finish with the glutes, not an arch."],
+ ["Cable Hip Abduction","Slight forward lean, lead with the heel. Pelvis stays level."],
+ ["Weighted Belt Marches","Load on the hips, not the spine. Tall torso, no sway."],
+ ["45° Back Extension","Rise to body level, never above. Stop the set at the first hint of pain."],
+ ["RKC Plank","Squeeze everything and pull elbows toward toes. Ribs down, no sag."],
+ ["Low-to-High Banded Rotation","Light and controlled for now. Pivot the back foot — hips and upper back turn, low back braced."],
+ ["Barbell Iso Press","Pins set safe. Push hard into a bar that can't move — feet flat, ribs down."],
+ ["Weighted Dips","Upper arm to parallel, chest up. Deep dips cost the shoulder."],
+ ["Banded Shrugs","Straight up toward the ears, no rolling. Ribs down."],
+ ["GHD Iso Hold","Hold at parallel, never above. Hips and shoulders square while the arms row. Stop at the first hint of pain."],
+ ["EZ-Bar Curl","Elbows still, no hip swing."],
+ ["Rope Pushdown","Ribs down, don't lean into it."],
+ ["Landmine B-Stance RDL","Hinge to a hamstring stretch with a flat back. Stop if anything travels down the leg."],
+ ["Step-Up","Front heel does the work. No push off the back foot."],
+ ["SL Hamstring Curl","Right first. Hips stay down on the pad. Log both sides."],
+ ["SL Quad Extension","Right first. Back against the pad. Log both sides."],
+ ["Explosive Banded Standing Hip","Hold on for balance. Snap the leg, control the return — trunk stays still."],
+ ["KB Farmer Carry","Walk tall, shoulders down, slow steps."],
+ ["Split-Stance MB Rotation Throw","Light ball, submax speed to start. Hips drive the throw, low back stays braced. Stop at any back or leg symptom."],
+ ["Explosive Banded Row","Fast pull, slow return. Trunk doesn't twist."],
+ ["KB Swing","Dead-stop, bell down each rep. Hips snap, back flat, no rounding on the backswing."],
+ ["Body Fold","Slow, one segment at a time, comfortable range only. Stop at the first hint of pain."],
+ ["Bench Press","Feet flat, ribs down, hips glued to the bench. Bar speed ends the set."],
+ ["TRX Suspended Push-Up","Straight plank, no hip sag — a sagging plank arches the low back."],
+ ["Cable Fly","Soft elbows, ribs down. Squeeze at the middle."],
+ ["Half-Kneeling KB Shoulder Press","Squeeze the down-knee glute and keep ribs down — no leaning back."],
+ ["DB Curl","Elbows still, no swing."],
+ ["RML Plank","Side, front, side — straight line in every position."],
+ ["Weighted Hamstring Stretch","Lying down, hips flat. Stretch, not nerve tension — stop if it travels down the leg."],
+ ["Supine Quad Stretch","Heel toward the glute, knee pointing down. Ribs down, low back flat — don't let it arch."],
+ ["Wall Ball","Light ball, shallow squat, ribs down. Throw high without arching the back."],
+ ["Split Squat Slam","Stable split stance. Slam with the hips and a braced trunk — never by rounding the back."],
+ ["Floor Throw","Brace, hips back, drive the ball down with the hips. Reset every rep — no rapid-fire rounding."],
+ ["Thoracic Rotation Side Plank Clamshell","Hips stacked the whole time. If the pelvis follows the arm, the rotation moved into your lumbar spine — set's over."],
+ ["Side Plank Leg Lift","Hips stacked and up. Hips sag = set's over."],
+ ["Weighted Reverse Plank","Straight line, glutes squeezed. Either fault (sagging or over-arching) ends the set."],
+ ["Overhead Band Hamstring Walkout","Ribs down. Arms overhead flare the ribs — don't let it turn into a low-back arch."],
+ ["Weighted Body Fold","10 lb ceiling. Slow, no bouncing. Stop short of anything that travels into the leg."],
+ ["4-Way Bear Crawl","Knees an inch off the floor, back flat as a table. Hips don't rock or pike."],
+ ["Yoga Ball Rotations","Hips stay up and square. The turn comes from the upper back."],
+ ["Seated Nerve Glide","Smooth and rhythmic. If tingling spreads further down the leg, back off the range."],
+ ["4-Way Supine Active Hamstring","Both hips flat — especially on the across position, or it becomes lumbar rotation."],
+ ["Weighted Hip Flexor Stretch","Tuck the pelvis and squeeze the back glute before adding the weight."],
+ ["TRX Achilles","Straight knee for gastroc, bent knee for soleus — do both."],
+ ["Frog Stretch","Brace lightly. Rock back gently — don't let the low back sag."],
+ ["Child's Pose","Side reaches open the lats and the QL. A stretch, not a twist."],
+ ["Reverse Back Ext. Decompression","Gentle traction only. Never yank the neck. Keep rotation small."],
+ ["Qi Gong","Upright forms only. Slow, breath-led."],
+
+ ["Standing MB Chest Pass","Pivot the back foot on the laterals so the hips turn, not the lumbar spine."],
+ ["Drop Plyo Push-Up","Catch with bent elbows and a braced middle. Hips never sag on the landing."],
+ ["Banded Bench","Bands add load at the top. Bar speed is the referee. Hips down, feet flat, modest arch."],
+ ["Light KB RDL + Press","Very light. Flat back on the hinge, ribs down on the press."],
+ ["KB Complex","Hinge, don't squat. Ribs down at lockout — flare means stop."],
+ ["Banded Pallof","Resist the pull — nothing rotates. Ribs down."],
+ ["Rotational Landmine Press","Slow arc. Pivot the back foot — the hips turn with the bar, not the lumbar spine."],
+ ["Weighted Kneeling Cable Crunch","Light. Ribs to pelvis with the abs. Don't sit the hips back onto the heels."],
+ ["Jefferson Curl","Light, slow, one segment at a time. Go to the first hint of pain, then stop the set. Anything traveling into the leg ends it."],
+ ["45° Back Extension, 3-way","Straight reps are the main lift. Angled reps smaller. Rise to body level only. Work up to the first hint of pain, then stop the set."],
+ ["Assault Bike","Sit tall, hips back. True max effort for 8s, then an easy spin."],
+ ["Heavy Bag","Straights first. Pivot the back foot. End the round when the hips stop turning and the back starts."],
+
+ ["Chest-Supported Row","Chest stays on the pad — the machine holds your spine. No heaving."],
+ ["Turkish Get-Up","Start with a shoe on your fist. Eyes on the hand. Stop if the low back guards."],
+ ["KB Halo","Ribs down. Don't arch to clear your face."],
+ ["Bottoms-Up","Wrist stacked, bell upside down, walk tall."],
+ ["Single-Leg Box Squat","3-second lowering, hips back, tap the box under control."],
+ ["Machine Leg Extension","Right first. Controlled both directions."],
+ ["Machine Hamstring","Right first. Hips stay down on the pad."],
+ ["Single-Arm Suitcase","Right first. Walk tall. Any lean means it's too heavy."],
+ ["Reverse Back Extension, 3-way","Legs sweep from the hips. Angled reps smaller. Stop if the low back guards."],
+
+ ["A-Skips","Knee up, toe up, tall. Quiet contacts."],
+ ["B-Skips","A-skip plus the paw-back. Stay tall and quiet."],
+ ["Single-Leg Drop-to-Stick","Step off a low box, land on one leg, hold 3 seconds. Hips back, knee over the toes."],
+ ["Lateral Bound to Stick","Hold each landing before the next. Knee stays over the foot."],
+ ["Elevated Split Squat + Rotation","Rotate from the mid-back toward the front knee. Hips square — if the pelvis turns, the rep is over."],
+ ["Nordic","Hips locked, break at the knees only. Band assist the moment form cracks."],
+ ["Double KB Clean","Hinge, don't squat. Catch with ribs down — never lean back."],
+ ["Bilateral Hip Thrust","Stop at neutral, ribs down. The top inch is the risky one."],
+ ["Belt Split Squat","Spine unloaded — the legs do all the work."],
+ ["Weighted Reverse Squat","Low back flat to the floor. If it arches to finish, lighten up."],
+ ["Banded Hamstring Kicks","Move from the hip and knee. Ribs down, pelvis still."],
+ ["4-Way Weighted Neck","Light plate, slow, no jerking at end range. Rest of the body relaxed."],
+ ["Cable Bicep Curl","Stand tall, ribs down. No rocking the hips."],
+ ["Tricep Pushdown","Ribs down. Don't lean into it."],
+
+ ["Paused Barbell Bench","Hips stay down. The second they lift to help a rep, that rep is over."],
+ ["Weighted Rotation Punch","Pivot the back foot — hips and mid-back turn together. Light enough to stay fast."],
+ ["Landmine Trunk Rotation","Slow arc, feet turn under you. The arms don't swing it."],
+ ["Double KB Front-Rack","Ribs down. No leaning back to hold the bells up."],
+ ["Mace Scoops","Start 10 lb or lighter. Long lever, big twist. Stay tall, pivot the hips."],
+ ["Single-Arm DB Row","Bench-supported, flat back."],
+ ["Wrist Curl + Reverse","Seated and supported — a genuine rest for the spine."],
+
+ ["Dead-Stop KB Swing","Brace, hips snap, finish with a hard glute lockout. Never lean back."],
+ ["Weighted Pull-Through","Brace, hips back, snap tall. The back never rounds."],
+ ["Lateral Stance Box Jump","Low box. Jump up, step down, switch. Stop on any loud landing."],
+ ["Belt Squat","Spine unloaded — all legs. Stay tall."],
+ ["KB Snatch","Ribs down at lockout. Stop the set if they flare."],
+ ["Low Box SL Jump","Right first, step down. Stop the leg's set at a loud landing or inward knee."],
+ ["Low Box Switches","Quick and quiet. Stop if landings get loud or posture leans back."],
+ ["Barbell Power Clean","Light bar, from blocks. Ribs down at the catch. Quality reps only."],
+ ["Barbell Snatch","Light bar. Rib flare at the catch means stop. Quality reps only."],
+ ["Weighted Cable Crunch","Light. Ribs to pelvis with the abs."],
+ ["4-Way Neck","Slow, no jerking at end range."],
+ ["Standing SL Calf Raise","Full range, 3-count squeeze. Right leg leads every set."]
+];
+
+const EX_TIPS_OLD=[
+ ["Barbell Bench","Hips stay down. The second they lift to help a rep, that rep is over."],
+ ["Renegade","Feet as wide as you can get them. Hips rotating = stop the set."],
+ ["KB RDL","Back flat beats going deeper. Every time."],
+ ["Chest Pass","Pivot the back foot on laterals so the hips turn, not the lumbar spine."],
+ ["Archer Push-Up","Hips level — no sagging or piking as you shift."],
+ ["Plyo Push-Up","Land with bent elbows and a braced middle. Quiet means safe."],
+ ["Cable Chest Fly","Stand tall, ribs down. Don't lean into the stretch."],
+ ["Lat Pulldown","No lean-back heaving. If you're rocking, drop the pin."],
+ ["Cable Shrug","Straight up and down. Shrugs never involve the low back."],
+ ["Overhead Cable","Ribs down — overhead is where lumbar extension sneaks in."],
+ ["Landmine Press","Half-kneeling on purpose: it takes your spine out of the lift."],
+ ["Box Jump","Jump up, STEP down. Never jump off the box this phase."],
+ ["Snap Down","Land in a quarter squat, hips back, chest up. Freeze it."],
+ ["SL RDL Iso","Hold where the back stays flat, not where the range ends."],
+ ["Pogo","Ankles only, minimal knee bend, tall posture. Small is the point."],
+ ["Skater Squat","Hips back and torso tall. Counterweight helps you stay upright."],
+ ["Split Squat","Load in the hands, never on the spine. Torso vertical."],
+ ["Slider Leg Curl","Hips stay up the whole set — the drop is where the back takes over."],
+ ["Banded Reverse Squat","Low back pressed flat. If it arches off the floor, shorten the range or lighten the band."],
+ ["Landmine RDL","Fixed arc makes a flat back easier. Use it, don't fight it."],
+ ["Side Plank Row","Hips never rotate. That resistance IS the exercise."],
+ ["Hip Thrust","Stop at neutral, ribs down. The top inch is the risky one."],
+ ["Copenhagen","Adductors and lateral core — keep the body in one straight line."],
+ ["Lateral Lunge","Push the hips back, chest up. Don't fold forward over the knee."],
+ ["Calf Raise","Full range, controlled. Right leg leads every set."],
+ ["Tibialis Raise","Slow both directions. Back stays flat on the wall."],
+ ["Hip Flexor March","Tall, ribs down. Leaning back to get the knee higher defeats it."],
+ ["Neck Circuit","Lying or supported, slow tempo. No wrestler bridges."],
+ ["Pull-Up","Full dead hang between reps — free decompression."],
+ ["McGill Curl-Up","Hands under the arch. If the low back flattens, it's a crunch."],
+ ["Cable Row","Half-kneeling kills momentum and adds anti-rotation for free."],
+ ["Incline DB Shrug","Chest supported so the load never routes through your spine."],
+ ["Face Pull","Light and high-rep. Posture work, not a strength lift."],
+ ["Rear Delt","Chest supported. No bent-over free-standing versions."],
+ ["Suitcase Carry","Walk tall. Any lean sideways and the weight is too heavy."],
+ ["Rotating Plank","Move between positions slowly — no fast twisting."],
+ ["Body Saw","Small range first. Stop before the low back wants to arch."],
+ ["Kettlebell Swing","Hips snap, arms are rope. Finish tall — never lean back."],
+ ["Trap-Bar Deadlift","Brace before every rep. Reps cap the weight for you."],
+ ["Superman Scap","Upper back only. Low back stays neutral, chest barely leaves the floor."],
+ ["Sled","No eccentric, no impact. The safest hard work in your program."],
+ ["Back Raise","Body-level only. Hips drifting up ends the set."],
+ ["Reverse Hyper","Strict, small range, no swing. Swinging is how this one bites."],
+ ["Wrist Curl","Seated and supported — a genuine rest for your spine."],
+ ["Cat-Cow","Gentle both directions. Never force the ends."],
+ ["Cobra","Hips stay down. Back off if anything sharpens."],
+ ["Lumbar Rotation","Small pain-free arc. Rotation is the direction discs like least."],
+ ["Reverse Plank","Glutes squeezed, straight line. Sagging hips end the set."],
+ ["Bird Dog","Hips level — a hip that drops is a spine that rotates."],
+ ["Yoga Ball Leg Extension","Low back flat to the floor the entire time."],
+ ["Clamshell","Hold the plank, rep the clam. Don't roll backward."],
+ ["Fire Hydrant","Hips square, no trunk twist."],
+ ["Banded Walk","Stay low, toes forward, constant tension."],
+ ["Nerve Flossing","Gentle glides. Never into sharp or spreading symptoms."],
+ ["Hamstring Stretch","Active, not cranked. Keep the low back on the floor."],
+ ["Dead Bug","Low back glued down. Shorten the reach if it lifts."],
+ ["Hip Switches","Tall spine, movement comes from the hips."],
+ ["Ground Hip Thrust","Heels drive, squeeze at the top, stop at neutral."],
+ ["Sprint Intervals","Feet never touch. Zero impact, maximum intent."],
+ ["Kick Bursts","Torso high and held. Core does the holding, not the low back."],
+ ["Jump Squat","Explode up, land soft. Depth is the dial."],
+ ["Lunge Jump","Torso tall, quiet landings. No crashing into the bottom."],
+ ["Lateral Bound","Stick each landing before the next."],
+ ["A-Skip","Knee up, toe up, tall. Water keeps the mechanics honest."],
+ ["B-Skip","Paw back actively — hamstring lengthens then pulls through."],
+ ["Walking Lunge","Right leg first. Torso tall, controlled descent."],
+ ["Bodyweight Squat","Chest up, spine neutral — same rules as loaded."],
+ ["Straight Laps","Steady effort, freestyle or backstroke."],
+ ["Open Stretch","Gentle. No forced end range, no deep flexion or rotation."],
+ ["Seated Hip Flexion","Spine vertical. Leaning back to cheat height defeats it."],
+ ["Inner Leg Extension","Controlled both directions."],
+ ["Banded 90/90 Row","Squeeze the blades, ribs stay down."],
+ ["Banded Pull-Through","Brace, hips back, snap tall. Back never rounds."],
+ ["Easy Laps","Loosen the shoulders and hips before anything hard."],
+ ["Hollow Body","Low back pressed flat. Bend the knees to keep it flat."],
+ ["Hanging Knee Raise","Curl the pelvis, don't just lift the knees. Zero swing — momentum arches the low back."],
+ ["Y-Raise","Light weight only. This is posture work."],
+ ["Bicep Curl","Stand tall — no swinging from the hips."],
+ ["Hammer Curl","Elbows tucked, no body english."],
+ ["Rope Extension","Ribs down, don't arch to get the stretch."],
+ ["DB Extension","Lying = zero spinal load. Keep it that way."],
+ ["Stir-the-Pot","Torso frozen. All the movement comes from the arms."],
+ ["Ab Wheel","Short range, pelvis tucked. Back talks = swap to plank walkouts."],
+ ["Prone ISO Hamstring","Max effort holds. Hips stay down."],
+ ["Side Plank","One straight line from ear to ankle."]
+];
+const EX_TIPS=EX_TIPS_NEW.concat(EX_TIPS_OLD);
+function tipFor(nm){ for(const [k,v] of EX_TIPS){ if(nm.indexOf(k)>-1) return v; } return null; }
+const CUES={
+ prehab:["Discs are swollen and stiffest in the morning. This block is what earns you the right to load.",
+         "Move the spine gently here so it doesn't have to move under load later.",
+         "Glutes that fire are the reason your low back doesn't have to."],
+ lift:["Neutral spine every rep. The set ends when position goes, not when the reps run out.",
+       "Load in the hands, not on the spine. That's the whole design of this program.",
+       "Right leg first. The left only matches what the right completes — never more.",
+       "Quiet landings. If you can hear it, that was too much force through your spine.",
+       "Brace before the rep, not during it. The brace is the exercise.",
+       "A weight you can't control isn't strength, it's a bet against your disc."],
+ rehab:["Loaded work builds it; this block is what lets you come back and do it again tomorrow.",
+        "Ease into every stretch. A mild pull, never pain — and back off anything that travels into the leg.",
+        "Finish upright and moving — it's the last thing your spine gets before a day of sitting."],
+ pool:["Water strips the compression and keeps the intent. Best place to be explosive right now.",
+       "Depth is the dial. Deeper water, less load through the spine.",
+       "Buoyancy handles your bodyweight so your disc doesn't have to."],
+ tat:["Bring your numbers and how the back has felt. Specific reports get things unlocked sooner."]
+};
+function cueFor(s){const a=CUES[s]||CUES.lift;const d=new Date();return a[(d.getDate()+d.getMonth())%a.length];}
+
+/* ---------- state + storage (Claude storage in chat, phone localStorage when hosted) ---------- */
+let week=0, day="mon", seg="lift", done={}, log={};
+function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+const todayKey=ymd(new Date());
+const hasClaudeStore=typeof window!=="undefined" && !!window.storage;
+async function stGet(k){ if(hasClaudeStore){try{const r=await window.storage.get(k);return r?r.value:null;}catch(e){return null;}}
+  try{return localStorage.getItem(k);}catch(e){return null;} }
+async function stSet(k,v){ if(hasClaudeStore){try{await window.storage.set(k,v);}catch(e){} return;}
+  try{localStorage.setItem(k,v);}catch(e){} }
+async function loadState(){
+  const w=await stGet("p4-week"); if(w!==null&&w!==undefined) week=Math.min(6,Math.max(0,parseInt(w)||0));
+  const d=await stGet("p4-done-"+todayKey); if(d){try{done=JSON.parse(d)||{};}catch(e){done={};}}
+  const lg=await stGet("p3-log"); if(lg){try{log=JSON.parse(lg)||{};}catch(e){log={};}}
+}
+function saveWeek(){ stSet("p4-week",String(week)); }
+function saveDone(){ stSet("p4-done-"+todayKey,JSON.stringify(done)); }
+const $=id=>document.getElementById(id);
+
+function segData(){
+  const k=DAYS[day]&&DAYS[day].kind;
+  if(seg==="prehab") return k==="upper"?PREHAB_UP:PREHAB_LO;
+  if(seg==="rehab") return k==="upper"?REHAB_UP:REHAB_LO;
+  if(seg==="lift") return DAYS[day].lift;
+  return null;
+}
+function renderWeeks(){
+  $("weeks").innerHTML=WEEKS.map((l,i)=>`<button class="wk ${i===week?'active':''}" onclick="setWeek(${i})">${l}</button>`).join("");
+  $("phaseLbl").innerHTML=`<b>${WEEK_PHASE[week]}</b> · week ${week+1} of 7`+(week===6?" · half the sets, ~20% lighter":"");
+}
+function renderTabs(){
+  $("tabs").innerHTML=TABS.map(t=>`<button class="tab ${t.id===day?'active':''}" onclick="setDay('${t.id}')">${t.nm}</button>`).join("");
+  try{ const a=$("tabs").querySelector(".tab.active"); if(a&&a.scrollIntoView) a.scrollIntoView({inline:"center",block:"nearest"}); }catch(e){}
+}
+function exCard(item){
+  const k=day+"-"+seg+"-"+item.id, isDone=!!done[k], tip=tipFor(item.nm);
+  return `<div class="ex ${isDone?'done':''}" data-ex="${item.id}" role="button" tabindex="0" onclick="toggle('${item.id}')" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();toggle('${item.id}')}">
+    <div class="badge">${item.id}</div>
+    <div class="body"><div class="nm">${item.nm}</div><div class="rx">${item.w[week]}</div>
+    ${item.cue?`<div class="cue">${item.cue}</div>`:''}
+    ${tip?`<div class="tip">▸ ${tip}</div>`:''}
+    ${logBtn(item)}</div>
+    <div class="tick">✓</div></div>`;
+}
+function updateBar(dn,tot,label){
+  if(tot===null||tot===0){ $("progLab").innerHTML=label; $("progFill").style.width="0%"; return; }
+  $("progLab").innerHTML=`<b>${label}</b> · ${dn}/${tot}`;
+  $("progFill").style.width=Math.round(100*dn/tot)+"%";
+}
+function render(){
+  const main=$("main");
+  if(day==="info"){ main.innerHTML=infoHTML(); updateBar(null,null,"Phase IV · Info"); return; }
+  if(day==="log"){ main.innerHTML=journalHTML(); updateBar(null,null,"Journal"); return; }
+  if(!DAYS[day]){
+    const nm={tue:"Tuesday",fri:"Friday"}[day]||"Rest";
+    main.innerHTML=`<div class="rest">${SPINE_ICON(30,74,.9)}<h2 style="margin-top:14px">${nm} — Rest</h2>
+      <p>Full off day — sleep is the training. Recovery is when the disc actually heals. Optional: an easy 20–30 minute walk and some light stretching — nothing hard.</p></div>`;
+    updateBar(null,null,nm+" · Rest"); return;
+  }
+  const d=DAYS[day];
+  if(!d.segs.includes(seg)) seg=d.segs.includes("lift")?"lift":d.segs[0];
+  const chips=(week===6?'<span class="chip">Deload</span>':'')
+    +(d.stress?`<span class="chip">${d.stress}</span>`:'');
+  let html=`<div class="dayhead"><h2>${d.label} <span style="color:var(--dim);font-size:15px">· ${d.tag}</span></h2><div class="chips">${chips}</div></div>
+  <p class="flow"><b>Flow:</b> ${d.flow}</p>`;
+  if(d.segs.length>1){
+    html+=`<div class="segbar">`+d.segs.map(s=>`<button class="seg ${s===seg?'active':''}" onclick="setSeg('${s}')">${SEGNAMES[s]}</button>`).join("")+`</div>`;
+  }
+  if(seg==="tat"){
+    html+=`<div class="ph">${SPINE_ICON(26,62,.9)}<h3 style="margin-top:10px">Training @ TAT</h3><p>To be filled in</p></div>`;
+    main.innerHTML=`<div class="animseg">`+html+`</div>`; updateBar(null,null,d.label+" · TAT"); return;
+  }
+  html+=`<div class="heroband">${SPINE_DISC}<div class="txt"><div class="lbl">Spine-safe rule</div><div class="cue">${cueFor(seg)}</div></div></div>`;
+  if(seg==="lift"&&d.note) html+=`<div class="daynote">${d.note}</div>`;
+  const data=segData();
+  let tot=0,dn=0;
+  data.forEach(b=>{
+    const bt=BLOCK_TIPS[b.h];
+    html+=`<div class="blockhead">${SPINE_VERT}${b.h}</div>`+(bt?`<div class="blocktip">${bt}</div>`:"")+b.items.map(exCard).join("");
+    tot+=b.items.length; dn+=b.items.filter(i=>done[day+"-"+seg+"-"+i.id]).length;
+  });
+  if(seg==="prehab") html+=`<div class="note">Joint rotations first, then run the prehab as a circuit, 2 rounds — the circuit is the rest. About 10–12 minutes.</div>`;
+  if(seg==="rehab")  html+=`<div class="note">About 12–15 minutes of stretching and mobility. Ease into every stretch — a mild pull, never pain. Right side first on single-side stretches.</div>`;
+  html+=`<div class="segwatch">${SPINE_DISC}<div class="t"><b>Watch for:</b> pain that stays local and fades in 24h is the back adapting. Anything travelling into the glute or down the leg — stop, regress, tell your PT.</div></div>`;
+  html+=`<div class="clearrow"><a href="#" onclick="clearSeg(event)">Clear ${SEGNAMES[seg]} checks</a></div>`;
+  html+=`<div class="footspine">${SPINE_ANAT.replace('width="54" height="248"','width="26" height="120"')}<div class="ft">Pain Free Movement</div></div>`;
+  main.innerHTML=`<div class="animseg">`+html+`</div>`;
+  updateBar(dn,tot,d.label+" · "+SEGNAMES[seg]);
+}
+function infoHTML(){
+  return `<div class="info"><div style="text-align:center;padding:6px 0 2px">${SPINE_ICON(28,68,.9)}</div>
+  <h3>The 7-week shape</h3><ul>
+   <li><span class="d">Wk 1–2 · Learn.</span> New exercises — own the positions before adding load. Blocks 4 and 5 run 2 sets instead of 3 while the back settles.</li>
+   <li><span class="d">Wk 3–4 · Build.</span> Reps hold, load climbs, and blocks 4 and 5 go back to 3 sets — if your Journal shows back pain at 0–2 and no nerve symptoms. Bench moves to doubles.</li>
+   <li><span class="d">Wk 5–6 · Peak.</span> Heaviest loads of the phase. Bench moves to singles.</li>
+   <li><span class="d">Wk 7 · Deload.</span> <b>Mandatory.</b> Half the sets, ~20% lighter, every rep fast.</li></ul>
+  <h3>Weekly rhythm</h3><p>Mon lower · Wed upper · Thu lower · Sat power + carries · Sun bench. Tue and Fri are full off days.</p>
+  <p><b>Lower days:</b> 10' flat walk → joint rotations → lower prehab → lift → 10' stair stepper → lower rehab.<br><b>Upper days:</b> 10' flat walk → joint rotations → upper prehab → lift → 10' incline walk → upper rehab.</p>
+  <p>45° back extension Mon + Sat · GHD Wed + Thu · Jefferson curl Mon · seated good morning Mon + Thu · core every day · calves Mon + Thu · neck Mon + Thu · forearms Wed + Sun · all bench on Sunday.</p>
+  <h3>Bench wave (Sunday)</h3><ul>
+   <li>Wk 1–2: 7 × 3 at RPE 7–8</li><li>Wk 3–4: 7 × 2 at RPE 8</li><li>Wk 5–6: 6 × 1 at RPE 8–9</li><li>Wk 7: 3 × 3 light</li></ul>
+  <p class="d">RPE 8 = about 2 reps left in the tank. Warm-up sets don't count. Log every top set in the Journal.</p>
+  <h3>Journal</h3><p>Tap <b>+ Log</b> on any exercise to record the weight, how hard it was, low-back pain (0–10) and nerve symptoms. Logging also checks it off. The Journal tab shows the week, flags back pain 4+ or any nerve symptoms, and can copy a summary or export a CSV for your PT.</p>
+  <h3>Right-leg rule</h3><p>Right leg first on every single-leg set, plus one extra right set on the main single-leg lift each lower day, until the sides even out.</p>
+  <h3>Disc rules</h3><p>Back work stops at the first hint of pain. Anything travelling into the glute or down the leg — stop that exercise and tell your PT. The ones to watch most: the rotation throw and banded rotation, KB swing, body fold, the Jefferson curl (Mon), the seated good mornings and the GHD hold with rows. If Monday- or Thursday-morning stiffness climbs, cut those first.</p>
+  <h3>Fuel</h3><p>About 3,750 calories a day: 230g protein, 100g fat, 480g carbs. Aim to gain 0.25–0.5 lb a week on your weekly average weight.</p>
+  </div>`;
+}
+window.setWeek=i=>{week=i;saveWeek();renderWeeks();render();};
+window.setDay=id=>{day=id; const d=DAYS[id]; seg=d?(d.segs.includes("lift")?"lift":d.segs[0]):"lift"; renderTabs();render();};
+window.setSeg=s=>{seg=s;render();};
+window.toggle=id=>{const k=day+"-"+seg+"-"+id; const adding=!done[k];
+  adding?done[k]=1:delete done[k]; saveDone(); render();
+  if(adding){const el=document.querySelector('[data-ex="'+id+'"]');
+    if(el){el.classList.add('justdone'); setTimeout(()=>el.classList.remove('justdone'),520);}}};
+window.clearSeg=e=>{e.preventDefault(); Object.keys(done).forEach(k=>{if(k.startsWith(day+"-"+seg+"-"))delete done[k];}); saveDone(); render();};
+
+/* ---------- journal: per-exercise log ---------- */
+const NERVE=[["none","None"],["tingle","Tingling"],["glute","Into glute"],["leg","Down leg"]];
+const NERVE_LBL={none:"None",tingle:"Tingling",glute:"Into glute",leg:"Down leg"};
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+function saveLog(){ stSet("p3-log",JSON.stringify(log)); }
+function logKey(id,dy,sg,dt){ return (dt||todayKey)+"|"+(dy||day)+"|"+(sg||seg)+"|"+id; }
+function isFlag(e){ return (e.n&&e.n!=="none")||(e.b!=null&&e.b>=4); }
+function logSummary(e){
+  const p=[]; if(e.w) p.push(esc(e.w)); if(e.e!=null) p.push("RPE "+e.e);
+  if(e.b>0) p.push("back "+e.b); if(e.n&&e.n!=="none") p.push(NERVE_LBL[e.n]);
+  return p.length?p.join(" · "):"Logged";
+}
+function logBtn(item){
+  const e=log[logKey(item.id)];
+  return `<button class="logbtn ${e?'has':''} ${e&&isFlag(e)?'flag':''}" onclick="event.stopPropagation();openLog('${item.id}')">${e?logSummary(e):'+ Log'}</button>`;
+}
+function findItem(id){ const data=segData(); if(!data) return null; for(const b of data){ for(const i of b.items){ if(i.id===id) return i; } } return null; }
+function lastFor(nm,exceptKey){ let best=null; for(const k in log){ const e=log[k]; if(e.nm===nm&&k!==exceptKey&&(!best||e.t>best.t)) best=e; } return best; }
+let draft=null, draftKey=null, draftItem=null;
+function readSheet(){ const w=$("lgW"), n=$("lgNote"); if(w&&draft) draft.w=w.value; if(n&&draft) draft.note=n.value; }
+function chipRow(field,vals,cls){ return `<div class="chips2">`+vals.map(v=>`<button type="button" class="c2 ${cls||''} ${draft[field]===v?'on':''}" onclick="setD('${field}',${v})">${v}</button>`).join("")+`</div>`; }
+function drawSheet(){
+  const sb=$("sheetBody"), top=sb.scrollTop;
+  const last=lastFor(draftItem.nm,draftKey);
+  const warn = draft.n!=="none"
+    ? `<div class="warnbox"><b>Nerve symptoms.</b> Stop this exercise. Don't repeat it until you've talked to your PT — especially anything into the glute or down the leg.</div>`
+    : draft.b>=4
+    ? `<div class="warnbox"><b>Back pain ${draft.b}/10.</b> Regress or skip this movement next time, and tell your PT if it lingers past 24 hours.</div>`
+    : draft.b>=1
+    ? `<div class="okbox">Mild local ache is fine if it fades within 24 hours. Check back on it tomorrow morning.</div>` : "";
+  sb.innerHTML=`<h3>${esc(draftItem.nm)}</h3>
+  <div class="sub">${esc(draftItem.rx)} · ${esc(todayKey)}</div>
+  <label class="fl" for="lgW">Weight used</label>
+  <input type="text" id="lgW" autocomplete="off" placeholder="e.g. 225 lb, 70s, red band, BW" value="${esc(draft.w)}">
+  ${last&&last.w?`<div class="hint">Last time: ${esc(logSummary(last))} <button type="button" onclick="useLast()">use same weight</button></div>`:''}
+  <span class="fl">How hard was it (RPE 1–10)</span>${chipRow("e",[1,2,3,4,5,6,7,8,9,10])}
+  <div class="hint">10 = nothing left. 7–8 = 2–3 reps in the tank.</div>
+  <span class="fl">Low-back pain (0 = none)</span>${chipRow("b",[0,1,2,3,4,5,6,7,8,9,10],"bad")}
+  <span class="fl">Nerve pain / symptoms</span>
+  <div class="chips2">${NERVE.map(([v,l])=>`<button type="button" class="c2 wide ${v!=='none'?'bad':''} ${draft.n===v?'on':''}" onclick="setN('${v}')">${l}</button>`).join("")}</div>
+  ${warn}
+  <label class="fl" for="lgNote">Effect / notes</label>
+  <textarea id="lgNote" placeholder="How did it feel during and after? Stiffness, ache, anything that changed.">${esc(draft.note)}</textarea>
+  <div class="sheetbtns">
+    ${log[draftKey]?`<button class="btn sm" onclick="delLog()">Delete</button>`:''}
+    <button class="btn" onclick="closeLog()">Cancel</button>
+    <button class="btn pri" onclick="saveEntry()">Save</button>
+  </div>`;
+  sb.scrollTop=top;
+}
+window.openLog=id=>{
+  const it=findItem(id); if(!it) return;
+  draftItem={id:it.id,nm:it.nm,rx:it.w[week],day:day,seg:seg};
+  draftKey=logKey(id);
+  const ex=log[draftKey];
+  draft=ex?{w:ex.w||"",e:ex.e==null?null:ex.e,b:ex.b||0,n:ex.n||"none",note:ex.note||""}:{w:"",e:null,b:0,n:"none",note:""};
+  $("sheet").hidden=false; drawSheet();
+};
+window.closeLog=()=>{ $("sheet").hidden=true; draft=null; };
+window.setD=(f,v)=>{ readSheet(); draft[f]=(draft[f]===v&&f==="e")?null:v; drawSheet(); };
+window.setN=v=>{ readSheet(); draft.n=v; drawSheet(); };
+window.useLast=()=>{ readSheet(); const l=lastFor(draftItem.nm,draftKey); if(l){draft.w=l.w;} drawSheet(); };
+window.saveEntry=()=>{
+  readSheet();
+  const w=(draft.w||"").trim(), note=(draft.note||"").trim();
+  const empty=!w&&draft.e==null&&!draft.b&&draft.n==="none"&&!note;
+  if(empty){ delete log[draftKey]; }
+  else{ log[draftKey]={d:todayKey,wk:week,day:draftItem.day,seg:draftItem.seg,id:draftItem.id,nm:draftItem.nm,rx:draftItem.rx,w:w,e:draft.e,b:draft.b,n:draft.n,note:note,t:Date.now()}; }
+  done[draftItem.day+"-"+draftItem.seg+"-"+draftItem.id]=1; saveDone(); saveLog();
+  closeLog(); render();
+};
+window.delLog=()=>{ delete log[draftKey]; saveLog(); closeLog(); render(); };
+
+/* ---------- journal tab ---------- */
+let jOff=0;
+function weekRange(off){ const n=new Date(); const dow=(n.getDay()+6)%7;
+  const mon=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dow+off*7);
+  const sun=new Date(mon.getFullYear(),mon.getMonth(),mon.getDate()+6); return [mon,sun]; }
+function fmtD(d){ return MONTHS[d.getMonth()]+" "+d.getDate(); }
+function entriesIn(a,b){ const A=ymd(a),B=ymd(b);
+  return Object.keys(log).map(k=>log[k]).filter(e=>e.d>=A&&e.d<=B).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.t-y.t); }
+function dayTitle(dt){ const p=dt.split("-"); const d=new Date(+p[0],+p[1]-1,+p[2]); return DOW[d.getDay()]+" "+fmtD(d); }
+function entryLine(e){
+  const p=[]; if(e.w) p.push(e.w); if(e.e!=null) p.push("effort "+e.e+"/10");
+  p.push("back "+(e.b||0)+"/10"); p.push("nerve: "+NERVE_LBL[e.n||"none"]); return p.join(" · ");
+}
+window.jShift=n=>{ jOff=Math.min(0,jOff+n); render(); };
+function journalHTML(){
+  const [a,b]=weekRange(jOff), list=entriesIn(a,b);
+  const eff=list.filter(e=>e.e!=null), avg=eff.length?(eff.reduce((s,e)=>s+e.e,0)/eff.length).toFixed(1):"–";
+  const back=list.filter(e=>e.b>=1).length, nerve=list.filter(e=>e.n&&e.n!=="none").length;
+  let h=`<div class="jnav"><button onclick="jShift(-1)" aria-label="Previous week">‹</button>
+    <div class="rng">${fmtD(a)} – ${fmtD(b)}<small>${jOff===0?"This week":(-jOff)+(jOff===-1?" week ago":" weeks ago")}</small></div>
+    <button onclick="jShift(1)" aria-label="Next week" ${jOff>=0?'disabled':''}>›</button></div>
+    <div class="tiles"><div class="tile"><b>${list.length}</b><span>Logged</span></div><div class="tile"><b>${avg}</b><span>Avg RPE</span></div>
+    <div class="tile ${back?'bad':''}"><b>${back}</b><span>Back ache</span></div><div class="tile ${nerve?'bad':''}"><b>${nerve}</b><span>Nerve</span></div></div>`;
+  if(!list.length){
+    h+=`<div class="jempty">Nothing logged this week yet.<br>Open a day and tap <b>+ Log</b> on any exercise.</div>`;
+  } else {
+    let cur="";
+    list.forEach(e=>{
+      if(e.d!==cur){ cur=e.d; const dn=DAYS[e.day]?DAYS[e.day].label:""; h+=`<div class="jday">${dayTitle(e.d)}<small>Wk ${(e.wk||0)+1}${dn?" · "+dn:""}</small></div>`; }
+      const sg=e.seg&&e.seg!=="lift"?` <span style="color:var(--dim);font-weight:400">· ${esc(SEGNAMES[e.seg]||e.seg)}</span>`:"";
+      h+=`<div class="jent ${isFlag(e)?'flag':''}"><div class="n">${esc(e.nm)}${sg}</div>
+        <div class="m">${e.w?`<b>${esc(e.w)}</b> · `:''}${e.e!=null?`effort <b>${e.e}/10</b> · `:''}back <b class="${e.b>=4?'bad':''}">${e.b||0}/10</b> · nerve <b class="${e.n&&e.n!=='none'?'bad':''}">${NERVE_LBL[e.n||"none"]}</b></div>
+        ${e.note?`<div class="q">“${esc(e.note)}”</div>`:''}</div>`;
+    });
+  }
+  h+=`<div class="jacts"><button class="btn" id="copyBtn" onclick="copyWeek()">Copy week</button><button class="btn" onclick="downloadCSV()">Download CSV</button></div>
+    <div class="note">Copy week pastes a plain-text summary you can send your PT. The CSV has every entry you've ever logged.</div>`;
+  return h;
+}
+function weekText(){
+  const [a,b]=weekRange(jOff), list=entriesIn(a,b);
+  let t="Training journal — "+fmtD(a)+" to "+fmtD(b)+"\n"; if(!list.length) return t+"(nothing logged)\n";
+  let cur=""; list.forEach(e=>{ if(e.d!==cur){cur=e.d; t+="\n"+dayTitle(e.d)+" (week "+((e.wk||0)+1)+")\n";}
+    t+="- "+e.nm+": "+entryLine(e)+(isFlag(e)?"  [FLAG]":"")+(e.note?" — "+e.note:"")+"\n"; });
+  return t;
+}
+window.copyWeek=()=>{
+  const t=weekText(), btn=$("copyBtn"); const ok=()=>{ if(btn){btn.textContent="Copied"; setTimeout(()=>{btn.textContent="Copy week";},1600);} };
+  const fb=()=>{ try{ const ta=document.createElement("textarea"); ta.value=t; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.focus(); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); ok(); }catch(e){ if(btn)btn.textContent="Copy failed"; } };
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(t).then(ok,fb); } else fb();
+};
+function csvCell(v){ const s=String(v==null?"":v); return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; }
+window.downloadCSV=()=>{
+  const rows=[["date","program_week","day","section","exercise","weight","effort_rpe","low_back_0_10","nerve","notes"]];
+  Object.keys(log).map(k=>log[k]).sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:x.t-y.t).forEach(e=>{
+    rows.push([e.d,(e.wk||0)+1,DAYS[e.day]?DAYS[e.day].label:e.day,SEGNAMES[e.seg]||e.seg,e.nm,e.w,e.e==null?"":e.e,e.b||0,NERVE_LBL[e.n||"none"],e.note]); });
+  const csv=rows.map(r=>r.map(csvCell).join(",")).join("\n");
+  try{ const blob=new Blob([csv],{type:"text/csv"}); const url=URL.createObjectURL(blob); const a=document.createElement("a");
+    a.href=url; a.download="training-journal.csv"; document.body.appendChild(a); a.click(); document.body.removeChild(a); setTimeout(()=>URL.revokeObjectURL(url),1500);
+  }catch(e){ alert("Download isn't available here — use Copy week instead."); }
+};
+
+/* ---------- rest timer ---------- */
+let timerId=null,timerEnd=0,actx=null;
+function beep(){try{ if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();
+  [0,.22].forEach(t=>{const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.value=880;
+   g.gain.setValueAtTime(.08,actx.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+t+.15);
+   o.connect(g);g.connect(actx.destination);o.start(actx.currentTime+t);o.stop(actx.currentTime+t+.16);});}catch(e){}}
+window.timerTap=()=>{const btn=$("timerBtn");
+  if(timerId){clearInterval(timerId);timerId=null;btn.textContent="Rest 90s";btn.className="timerbtn";return;}
+  try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
+  timerEnd=Date.now()+90000; btn.className="timerbtn running";
+  timerId=setInterval(()=>{const r=timerEnd-Date.now();
+    if(r<=0){clearInterval(timerId);timerId=null;btn.textContent="GO";btn.className="timerbtn donef";beep();
+      setTimeout(()=>{if(!timerId){btn.textContent="Rest 90s";btn.className="timerbtn";}},2500);return;}
+    const s=Math.ceil(r/1000);btn.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");},200);};
+
+/* ---------- init: opens to today ---------- */
+(async function(){
+  const wd=new Date().getDay();
+  const map={1:"mon",2:"tue",3:"wed",4:"thu",5:"fri",6:"sat",0:"sun"};
+  day=map[wd]||"mon";
+  const d=DAYS[day]; seg=d?(d.segs.includes("lift")?"lift":d.segs[0]):"lift";
+  $("todayLabel").textContent=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][wd];
+  $("runner").innerHTML='<div class="markrow">'+SPINE_ANAT.replace('width="54" height="248"','width="22" height="92"')+LOTUS+'</div>';
+  const railHTML=SPINE_ANAT+'<div class="railtxt">Pain Free Movement</div>';
+  $("railL").innerHTML=railHTML; $("railR").innerHTML=railHTML;
+  await loadState(); renderWeeks(); renderTabs(); render();
+})();
+
+</script>
+</body>
+</html>
