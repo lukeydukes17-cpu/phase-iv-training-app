@@ -7,16 +7,18 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Phase IV">
-<meta name="theme-color" content="#0B0F1A">
+<meta name="theme-color" content="#151327">
 <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACwklEQVR42u3awVHcMBiG4ayGG5nhlAsFcd4C3EHqSSGUQh1cUwAN4I1jy7b8/c97ZVlg9YzR/NLt+eX1h/RdzUcgOASH4BAcgkNwCA7BITgEhwSH4BAcgkNwCA7BITgEh+CQ4BAcgqNT9/eP+/uHzwEOwSE41L2nan/w39+/Hnx1+tdrfv759OSoKOOYd4AjU0Y1H40MPjw5BIfgEByCQ3AIjhHrO9ksMict9OTotaJ1Jui1/q1sX9dSZyvlDt4er+79rZwATw7BITgEh2xIj2rJOfu07JXmHOVknPVucOTIqOOjkcGHDangEByCQ3AIDsExVvtNM+PnpCWeHHusYoUJujukZMxW6OBtyYq6CWZDKjgEh+CQDekOLT9bn/7n9eYchWSM885wXFtGBR+NDD5sSAWH4BAcgkNwCI5ROmaCGTwnDX9y7L1y2RN0d0jJmK3EwdvyVXQTzIZUcAgOwSEb0n6tOEyfVn1j6ga2kXGtnwXH9VYr0kcjgw8bUsEhOASH4BAcguPkzppX5s1JM58cx69T5AQ99t/KkauVeraSfPC2Ys3cBLMhFRyCQ3DIhrRHq0/Ppw3fbs6RLOOiPxeOa6xQmI9GBh82pIJDcAgOwSE4BMdpjTCjTJqTpj05zl2bsAm6O6RkzJZ58LZ6ndwEsyEVHIJDcMiGdFsbT8ynzW9izpEpI+Z3gGPcVYnx0cjgw4ZUcAgOwSE4BIfgOKHR5pIZc9KcJ8c46xEzQXeHlIzZ0g7eNq6Nm2A2pIJDcAgO2ZCurcsp+dTprcw50mQE/z51cYy5EgE+Ghl82JAKDsEhOASH4BAchzbyLPLqc9KEJ8eYaxAwQXeHlIzZcg7euqyHm2A2pIJDcGinbs8vrz4FeXIIDsEhOASH4BAcgkNwCA4JDsEhOASH4BAcgkNwCA7BIcEhOASH4BAcgkMD9wUPGL8B86DskgAAAABJRU5ErkJggg==">
 <title>Phase IV — Daily</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Bungee&family=VT323&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0D1220; --panel:#151D31; --raised:#1D2842; --rule:#2A3756;
-    --ink:#F3EDE4; --dim:#8E9DBB; --accent:#FF7A2F; --accent-soft:#2A1C18;
-    --tide:#5BC0EB; --tide-soft:#14283A;
+    /* Canyon dusk */
+    --bg:#151327; --panel:#221F3A; --raised:#2C2849; --rule:#3A3560;
+    --ink:#F4EEE6; --dim:#A49FC0; --accent:#F08A4B; --accent-soft:#36241F;
+    --done:#8FC9A3; --done-ink:#0F2418;
+    --tide:#B4A7E6; --tide-soft:#2B2650;
     /* legacy names still used by the journal + log sheet */
     --card:var(--panel); --card2:var(--raised); --line:var(--rule); --amber:var(--tide);
   }
@@ -28,14 +30,14 @@
   :focus-visible{outline:2px solid var(--tide); outline-offset:2px;}
 
   /* ---------- slim sticky header ---------- */
-  .top{position:sticky; top:0; z-index:50; background:rgba(13,18,32,.96);
+  .top{position:sticky; top:0; z-index:50; background:rgba(21,19,39,.96);
        -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
        padding:calc(8px + env(safe-area-inset-top)) 14px 0; border-bottom:1px solid var(--rule);}
   .bar1{display:flex; align-items:center; gap:10px; max-width:560px; margin:0 auto;}
   .mark{display:flex; align-items:center; gap:4px; line-height:0;}
   .mark svg{display:block;}
   .wm{font-family:'Bungee',sans-serif; font-size:15px; letter-spacing:.04em; line-height:1;
-      background:linear-gradient(90deg,var(--accent),#FF4F6D); -webkit-background-clip:text; background-clip:text; color:transparent;}
+      background:linear-gradient(90deg,var(--accent),#F7C08A); -webkit-background-clip:text; background-clip:text; color:transparent;}
   .wm small{display:block; font-family:'Barlow',sans-serif; font-size:11px; letter-spacing:0; color:var(--dim);
             -webkit-text-fill-color:var(--dim); margin-top:3px; font-weight:500;}
   .wkbtn{margin-left:auto; background:var(--panel); border:1px solid var(--rule); border-radius:999px;
@@ -76,12 +78,12 @@
   .rail button{width:100%; background:none; border:0; padding:0 4px 10px; cursor:pointer; text-align:left;
                display:flex; flex-direction:column; gap:6px;}
   .rail .ln{height:6px; border-radius:3px; background:var(--raised); overflow:hidden;}
-  .rail .ln i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--tide),var(--accent));}
+  .rail .ln i{display:block; height:100%; width:0; background:var(--done);}
   .rail .lb{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:17px; color:var(--dim); line-height:1;}
   .rail .ct{font-family:'VT323',monospace; font-size:18px; color:var(--dim); line-height:1;}
   .rail li.active .lb{color:var(--ink);}
   .rail li.active button{border-bottom:2px solid var(--accent);}
-  .rail li.full .ct{color:var(--accent);}
+  .rail li.full .ct{color:var(--done);}
 
   /* ---------- notes ---------- */
   details.notes{background:var(--panel); border:1px solid var(--rule); border-radius:12px; margin:0 0 18px;}
@@ -102,7 +104,7 @@
           font-weight:700; font-size:20px; letter-spacing:.01em;}
   .blk h3 .n{font-family:'VT323',monospace; font-weight:400; font-size:22px; color:var(--tide); min-width:14px;}
   .blk h3 .cnt{margin-left:auto; font-family:'VT323',monospace; font-weight:400; font-size:18px; color:var(--dim);}
-  .blk h3 .cnt.full{color:var(--accent);}
+  .blk h3 .cnt.full{color:var(--done);}
   .blk .bt{margin:0 0 10px 24px; font-size:13.5px; color:var(--dim); line-height:1.35;}
   .ex{background:var(--panel); border:1px solid var(--rule); border-radius:12px; margin-bottom:8px; overflow:hidden;}
   .ex .head{display:flex; align-items:center; min-height:60px;}
@@ -110,12 +112,12 @@
        background:none; border:0; cursor:pointer; padding:0;}
   .chk span{width:28px; height:28px; border-radius:50%; border:2px solid var(--rule); display:flex; align-items:center; justify-content:center;
             font-size:15px; font-weight:700; color:transparent; transition:background .12s, border-color .12s;}
-  .ex.done .chk span{background:var(--accent); border-color:var(--accent); color:#1A0E06;}
+  .ex.done .chk span{background:var(--done); border-color:var(--done); color:var(--done-ink);}
   .row{flex:1; min-width:0; display:flex; align-items:center; gap:10px; background:none; border:0; text-align:left;
        padding:10px 12px 10px 0; cursor:pointer; min-height:60px;}
   .row .nmw{flex:1; min-width:0;}
   .row .nm{font-weight:600; font-size:15.5px; line-height:1.25; display:block;}
-  .row .lg{display:block; margin-top:3px; font-size:12.5px; color:var(--tide);}
+  .row .lg{display:block; margin-top:3px; font-size:12.5px; color:var(--done);}
   .row .lg.flag{color:var(--warn);}
   .row .rx{flex:0 0 auto; max-width:46%; text-align:right; font-family:'VT323',monospace; font-size:21px; line-height:1.05; color:var(--accent);}
   .ex.done .row .nm{color:var(--dim);}
@@ -133,7 +135,7 @@
 
   /* ---------- next step + rest + misc ---------- */
   .next{display:flex; align-items:center; gap:12px; padding:14px; border-radius:12px; margin:6px 0 18px;
-        background:var(--accent-soft); border:1px solid rgba(255,122,47,.45);}
+        background:#1F2E2A; border:1px solid rgba(143,201,163,.5);}
   .next p{margin:0; flex:1; font-weight:600;}
   .next .abtn{flex:0 0 auto;}
   .seghelp{font-size:13.5px; color:var(--dim); margin:-4px 0 16px;}
@@ -152,7 +154,7 @@
   .infohead .wm{font-size:20px;}
 
   /* ---------- bottom bar ---------- */
-  .bottombar{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(21,29,49,.97);
+  .bottombar{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(34,31,58,.97);
              -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-top:1px solid var(--rule);
              padding:10px 14px calc(10px + env(safe-area-inset-bottom));}
   .bbin{display:flex; align-items:center; gap:12px; max-width:560px; margin:0 auto;}
@@ -160,11 +162,11 @@
   .prog .lab{font-size:13px; color:var(--dim); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
   .prog .lab b{color:var(--ink); font-weight:600;}
   .bar{height:6px; border-radius:3px; background:var(--raised); overflow:hidden;}
-  .bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--tide),var(--accent)); border-radius:3px;}
+  .bar i{display:block; height:100%; width:0%; background:var(--done); border-radius:3px;}
   .timerbtn{flex:0 0 auto; min-width:116px; min-height:48px; border-radius:12px; border:0; background:var(--accent); color:#1A0E06;
             font-family:'VT323',monospace; font-size:24px; letter-spacing:.04em; cursor:pointer;}
   .timerbtn.running{background:var(--raised); color:var(--accent); border:1px solid var(--accent);}
-  .timerbtn.donef{background:var(--tide); color:#06131C;}
+  .timerbtn.donef{background:var(--done); color:var(--done-ink);}
 
   @media (prefers-reduced-motion: no-preference){
     .ex,.day,.wk,.rail .ln i,.bar i{transition:background .15s ease,border-color .15s ease,width .3s ease;}
@@ -173,7 +175,7 @@
   }
 
   /* ---------- journal + log sheet ---------- */
-  :root{ --warn:#FF4D6D; --warn-soft:#2A1420; }
+  :root{ --warn:#FF5A5F; --warn-soft:#3A1C27; }
   .logbtn{margin-top:8px; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:14px; letter-spacing:.06em;
           text-transform:uppercase; color:var(--amber); background:transparent; border:1px solid var(--line);
           border-radius:8px; padding:6px 10px; min-height:32px; cursor:pointer;}
@@ -195,6 +197,7 @@
       background:var(--bg); color:var(--ink); font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:18px; cursor:pointer;}
   .c2.on{background:var(--accent); border-color:var(--accent); color:#0B0F1A;}
   .c2.bad.on{background:var(--warn); border-color:var(--warn); color:#0B0F1A;}
+  .c2.ok.on{background:var(--done); border-color:var(--done); color:var(--done-ink);}
   .c2.wide{font-size:16px; padding:0 12px;}
   .sheet .hint{font-size:12.5px; color:var(--dim); margin-top:6px;}
   .sheet .hint button{background:none; border:0; color:var(--accent); font:inherit; text-decoration:underline; padding:0 0 0 4px; cursor:pointer;}
@@ -963,7 +966,7 @@ function findItem(id){ const data=segData(); if(!data) return null; for(const b 
 function lastFor(nm,exceptKey){ let best=null; for(const k in log){ const e=log[k]; if(e.nm===nm&&k!==exceptKey&&(!best||e.t>best.t)) best=e; } return best; }
 let draft=null, draftKey=null, draftItem=null;
 function readSheet(){ const w=$("lgW"), n=$("lgNote"); if(w&&draft) draft.w=w.value; if(n&&draft) draft.note=n.value; }
-function chipRow(field,vals,cls){ return `<div class="chips2">`+vals.map(v=>`<button type="button" class="c2 ${cls||''} ${draft[field]===v?'on':''}" onclick="setD('${field}',${v})">${v}</button>`).join("")+`</div>`; }
+function chipRow(field,vals,cls){ return `<div class="chips2">`+vals.map(v=>`<button type="button" class="c2 ${cls==='bad'&&v===0?'ok':(cls||'')} ${draft[field]===v?'on':''}" onclick="setD('${field}',${v})">${v}</button>`).join("")+`</div>`; }
 function drawSheet(){
   const sb=$("sheetBody"), top=sb.scrollTop;
   const last=lastFor(draftItem.nm,draftKey);
@@ -982,7 +985,7 @@ function drawSheet(){
   <div class="hint">10 = nothing left. 7–8 = 2–3 reps in the tank.</div>
   <span class="fl">Low-back pain (0 = none)</span>${chipRow("b",[0,1,2,3,4,5,6,7,8,9,10],"bad")}
   <span class="fl">Nerve pain / symptoms</span>
-  <div class="chips2">${NERVE.map(([v,l])=>`<button type="button" class="c2 wide ${v!=='none'?'bad':''} ${draft.n===v?'on':''}" onclick="setN('${v}')">${l}</button>`).join("")}</div>
+  <div class="chips2">${NERVE.map(([v,l])=>`<button type="button" class="c2 wide ${v!=='none'?'bad':'ok'} ${draft.n===v?'on':''}" onclick="setN('${v}')">${l}</button>`).join("")}</div>
   ${warn}
   <label class="fl" for="lgNote">Effect / notes</label>
   <textarea id="lgNote" placeholder="How did it feel during and after? Stiffness, ache, anything that changed.">${esc(draft.note)}</textarea>
