@@ -14,255 +14,162 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Bungee&family=VT323&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0B0F1A; --card:#121A2C; --card2:#1A2540; --line:#2B3B5E;
-    --ink:#F6EFE6; --dim:#93A4C4; --accent:#FF7A2F; --accent-soft:#2A1C18;
-    --amber:#5BC0EB;
+    --bg:#0D1220; --panel:#151D31; --raised:#1D2842; --rule:#2A3756;
+    --ink:#F3EDE4; --dim:#8E9DBB; --accent:#FF7A2F; --accent-soft:#2A1C18;
+    --tide:#5BC0EB; --tide-soft:#14283A;
+    /* legacy names still used by the journal + log sheet */
+    --card:var(--panel); --card2:var(--raised); --line:var(--rule); --amber:var(--tide);
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
   html,body{margin:0; padding:0; background:var(--bg); color:var(--ink);}
   body{font-family:'Barlow',-apple-system,system-ui,sans-serif; font-size:16px; line-height:1.45;
-       padding-bottom:calc(84px + env(safe-area-inset-bottom));}
-  header{position:sticky; top:0; z-index:50;
-         background:linear-gradient(180deg, #101728 0%, var(--bg) 100%);
-         padding:calc(10px + env(safe-area-inset-top)) 14px 0; border-bottom:1px solid var(--line);}
-  .brand{display:flex; flex-direction:column; gap:2px; max-width:86px;}
-  .brand h1{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:11px;
-            letter-spacing:.09em; text-transform:uppercase; margin:0; line-height:1.18; color:var(--dim);}
-  .brand h1 em{font-style:normal; color:var(--dim);}
-  .brand h1 span{color:var(--accent);}
-  .brand h1 span{color:var(--accent);}
-  .brand .sub{font-size:9px; color:var(--dim); letter-spacing:.12em; text-transform:uppercase;
-              font-family:'Barlow Condensed',sans-serif;}
-  .weekbar{display:grid; grid-template-columns:auto 1fr; gap:10px; align-items:center; margin:10px 0;}
-  .weekbar .lbl{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:13px;
-                letter-spacing:.14em; color:var(--dim); text-transform:uppercase;}
-  .weeks{display:grid; grid-template-columns:repeat(7,1fr); gap:4px;}
-  .wk{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px;
-      padding:9px 0; text-align:center; border:1px solid var(--line); border-radius:8px;
-      background:var(--card); color:var(--dim); cursor:pointer;}
-  .wk.active{background:var(--accent); border-color:var(--accent); color:#0B0F1A; box-shadow:0 0 12px rgba(255,122,47,.35);}
-  .tabs{display:flex; gap:6px; overflow-x:auto; padding:2px 0 10px; scrollbar-width:none;}
-  .tabs::-webkit-scrollbar{display:none;}
-  .tab{flex:0 0 auto; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:16px;
-       letter-spacing:.06em; text-transform:uppercase; padding:8px 14px; border-radius:999px;
-       border:1px solid var(--line); background:var(--card); color:var(--dim); cursor:pointer;}
-  .tab.active{color:var(--accent); border-color:var(--accent); background:var(--accent-soft); box-shadow:0 0 10px rgba(255,122,47,.22);}
-  .segbar{display:flex; gap:0; margin:0 0 12px; border:1px solid var(--line); border-radius:10px;
-          overflow:hidden; background:var(--card);}
-  .seg{flex:1; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px;
-       letter-spacing:.1em; text-transform:uppercase; padding:11px 0; text-align:center;
-       border:none; background:transparent; color:var(--dim); cursor:pointer;
-       border-right:1px solid var(--line);}
-  .seg:last-child{border-right:none;}
-  .seg.active{background:var(--accent); color:#0B0F1A; box-shadow:0 0 14px rgba(255,122,47,.3);}
-  main{padding:14px 14px 30px; max-width:560px; margin:0 auto;}
-  .dayhead{display:flex; align-items:center; justify-content:space-between; margin:2px 0 4px;}
-  .dayhead h2{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:26px;
-              letter-spacing:.04em; text-transform:uppercase; margin:0;}
-  .chip{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px; letter-spacing:.08em;
-        text-transform:uppercase; color:var(--accent); border:1px solid var(--accent);
-        border-radius:6px; padding:3px 8px; background:var(--accent-soft);}
-  .flow{font-size:12.5px; color:var(--dim); margin:0 0 12px;}
-  .flow b{color:var(--ink); font-weight:600;}
-  .blockhead{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px;
-             letter-spacing:.16em; text-transform:uppercase; color:var(--dim);
-             margin:18px 2px 8px; display:flex; align-items:center; gap:10px;}
-  .blockhead::after{content:""; flex:1; height:1px;
-             background:linear-gradient(90deg, var(--accent), var(--line) 45%); opacity:.55;}
-  .ex{display:flex; align-items:center; gap:12px; background:var(--card); border:1px solid var(--line);
-      border-radius:12px; padding:12px 12px 12px 10px; margin-bottom:8px; cursor:pointer;
-      box-shadow:none;}
-  .ex:active{background:var(--card2);}
-  .badge{flex:0 0 auto; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px;
-         color:var(--accent); width:36px; text-align:center;}
-  .ex .body{flex:1; min-width:0;}
-  .ex .nm{font-weight:600; font-size:15.5px;}
-  .ex .rx{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:22px;
-          margin:2px 0 1px; color:var(--accent);}
-  .ex .cue{font-size:12.5px; color:var(--dim);}
-  .tick{flex:0 0 auto; width:26px; height:26px; border-radius:50%; border:1.5px solid var(--line);
-        display:flex; align-items:center; justify-content:center; color:transparent; font-size:14px;}
-  .ex.done{opacity:.45; border-color:var(--accent-soft);}
-  .ex.done .tick{background:var(--accent); border-color:var(--accent); color:#0B0F1A;}
-  .clearrow{display:flex; justify-content:flex-end; margin:14px 2px 4px; font-size:13px;}
-  .clearrow a{color:var(--accent); text-decoration:none;}
-  .note{font-size:13px; color:var(--dim); background:var(--card); border:1px solid var(--line);
-        border-radius:12px; padding:12px 14px; margin:12px 0;}
+       padding-bottom:calc(92px + env(safe-area-inset-bottom));}
+  button{font:inherit; color:inherit;}
+  :focus-visible{outline:2px solid var(--tide); outline-offset:2px;}
+
+  /* ---------- slim sticky header ---------- */
+  .top{position:sticky; top:0; z-index:50; background:rgba(13,18,32,.96);
+       -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+       padding:calc(8px + env(safe-area-inset-top)) 14px 0; border-bottom:1px solid var(--rule);}
+  .bar1{display:flex; align-items:center; gap:10px; max-width:560px; margin:0 auto;}
+  .mark{display:flex; align-items:center; gap:4px; line-height:0;}
+  .mark svg{display:block;}
+  .wm{font-family:'Bungee',sans-serif; font-size:15px; letter-spacing:.04em; line-height:1;
+      background:linear-gradient(90deg,var(--accent),#FF4F6D); -webkit-background-clip:text; background-clip:text; color:transparent;}
+  .wm small{display:block; font-family:'Barlow',sans-serif; font-size:11px; letter-spacing:0; color:var(--dim);
+            -webkit-text-fill-color:var(--dim); margin-top:3px; font-weight:500;}
+  .wkbtn{margin-left:auto; background:var(--panel); border:1px solid var(--rule); border-radius:999px;
+         padding:7px 12px; min-height:36px; font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:15px; cursor:pointer;}
+  .wkbtn b{color:var(--accent); font-weight:700;}
+  .wkbtn .car{display:inline-block; margin-left:4px; color:var(--dim); transition:transform .15s;}
+  .wkbtn[aria-expanded="true"] .car{transform:rotate(180deg);}
+  .weeks{display:none; grid-template-columns:repeat(7,1fr); gap:5px; max-width:560px; margin:10px auto 0;}
+  .weeks.open{display:grid;}
+  .wk{min-height:40px; border-radius:10px; border:1px solid var(--rule); background:var(--panel);
+      font-family:'VT323',monospace; font-size:21px; cursor:pointer; line-height:1;}
+  .wk.active{background:var(--accent); border-color:var(--accent); color:#1A0E06;}
+  .wkphase{display:none; max-width:560px; margin:6px auto 0; font-size:13px; color:var(--dim);}
+  .weeks.open + .wkphase{display:block;}
+  .days{display:flex; gap:0; max-width:560px; margin:10px auto 0; overflow-x:auto; scrollbar-width:none; padding-bottom:8px;}
+  .days::-webkit-scrollbar{display:none;}
+  .day{flex:1 1 0; min-width:0; min-height:44px; padding:4px 2px; border:0; border-radius:10px; background:transparent;
+       font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:15.5px; color:var(--dim); cursor:pointer;
+       display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; position:relative;}
+  .day.off{opacity:.55;}
+  .day.active{background:var(--raised); color:var(--ink);}
+  .day .dot{width:5px; height:5px; border-radius:50%; background:transparent;}
+  .day.today .dot{background:var(--accent);}
+  .day.util{font-size:15px;}
+
+  /* ---------- day hero ---------- */
+  main{padding:18px 14px 30px; max-width:560px; margin:0 auto;}
+  .hero{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:14px;}
+  .dayname{font-family:'Bungee',sans-serif; font-weight:400; font-size:34px; line-height:.95; margin:0; letter-spacing:.01em;}
+  .daytag{margin:6px 0 0; color:var(--dim); font-size:15px;}
+  .pill{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:14px; padding:4px 10px; border-radius:999px;
+        background:var(--accent-soft); color:var(--accent); white-space:nowrap;}
+  .pill.tide{background:var(--tide-soft); color:var(--tide);}
+
+  /* ---------- session rail (the one bold element) ---------- */
+  .rail{list-style:none; margin:0 0 14px; padding:0; display:grid; grid-template-columns:repeat(3,1fr); gap:0; position:relative;}
+  .rail li{position:relative;}
+  .rail button{width:100%; background:none; border:0; padding:0 4px 10px; cursor:pointer; text-align:left;
+               display:flex; flex-direction:column; gap:6px;}
+  .rail .ln{height:6px; border-radius:3px; background:var(--raised); overflow:hidden;}
+  .rail .ln i{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--tide),var(--accent));}
+  .rail .lb{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:17px; color:var(--dim); line-height:1;}
+  .rail .ct{font-family:'VT323',monospace; font-size:18px; color:var(--dim); line-height:1;}
+  .rail li.active .lb{color:var(--ink);}
+  .rail li.active button{border-bottom:2px solid var(--accent);}
+  .rail li.full .ct{color:var(--accent);}
+
+  /* ---------- notes ---------- */
+  details.notes{background:var(--panel); border:1px solid var(--rule); border-radius:12px; margin:0 0 18px;}
+  details.notes summary{list-style:none; cursor:pointer; padding:12px 14px; min-height:44px; display:flex; align-items:center; gap:10px;
+                        font-weight:600; font-size:15px;}
+  details.notes summary::-webkit-details-marker{display:none;}
+  details.notes summary .car{margin-left:auto; color:var(--dim); transition:transform .15s;}
+  details.notes[open] summary .car{transform:rotate(180deg);}
+  .notes .nb{padding:0 14px 14px; font-size:14.5px; color:var(--ink);}
+  .notes .nb p{margin:0 0 10px;}
+  .notes .nb p:last-child{margin:0;}
+  .notes .nb .dim{color:var(--dim);}
+  .notes .warnline{border-left:3px solid var(--accent); padding-left:10px;}
+
+  /* ---------- blocks + exercise rows ---------- */
+  .blk{margin:0 0 20px;}
+  .blk h3{display:flex; align-items:baseline; gap:10px; margin:0 0 4px; font-family:'Barlow Condensed',sans-serif;
+          font-weight:700; font-size:20px; letter-spacing:.01em;}
+  .blk h3 .n{font-family:'VT323',monospace; font-weight:400; font-size:22px; color:var(--tide); min-width:14px;}
+  .blk h3 .cnt{margin-left:auto; font-family:'VT323',monospace; font-weight:400; font-size:18px; color:var(--dim);}
+  .blk h3 .cnt.full{color:var(--accent);}
+  .blk .bt{margin:0 0 10px 24px; font-size:13.5px; color:var(--dim); line-height:1.35;}
+  .ex{background:var(--panel); border:1px solid var(--rule); border-radius:12px; margin-bottom:8px; overflow:hidden;}
+  .ex .head{display:flex; align-items:center; min-height:60px;}
+  .chk{flex:0 0 auto; width:56px; align-self:stretch; display:flex; align-items:center; justify-content:center;
+       background:none; border:0; cursor:pointer; padding:0;}
+  .chk span{width:28px; height:28px; border-radius:50%; border:2px solid var(--rule); display:flex; align-items:center; justify-content:center;
+            font-size:15px; font-weight:700; color:transparent; transition:background .12s, border-color .12s;}
+  .ex.done .chk span{background:var(--accent); border-color:var(--accent); color:#1A0E06;}
+  .row{flex:1; min-width:0; display:flex; align-items:center; gap:10px; background:none; border:0; text-align:left;
+       padding:10px 12px 10px 0; cursor:pointer; min-height:60px;}
+  .row .nmw{flex:1; min-width:0;}
+  .row .nm{font-weight:600; font-size:15.5px; line-height:1.25; display:block;}
+  .row .lg{display:block; margin-top:3px; font-size:12.5px; color:var(--tide);}
+  .row .lg.flag{color:var(--warn);}
+  .row .rx{flex:0 0 auto; max-width:46%; text-align:right; font-family:'VT323',monospace; font-size:21px; line-height:1.05; color:var(--accent);}
+  .ex.done .row .nm{color:var(--dim);}
+  .ex.done .row .rx{color:var(--dim);}
+  .more{display:none; padding:0 14px 14px 56px; font-size:14px;}
+  .ex.open .more{display:block;}
+  .ex.open{border-color:var(--tide); background:var(--raised);}
+  .more p{margin:0 0 8px;}
+  .more .tipl{color:var(--dim);}
+  .more .acts{display:flex; gap:8px; margin-top:10px;}
+  .abtn{min-height:40px; padding:0 14px; border-radius:10px; border:1px solid var(--rule); background:var(--panel);
+        font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:16px; cursor:pointer;}
+  .abtn.pri{background:var(--accent); border-color:var(--accent); color:#1A0E06;}
+  .abtn.flag{border-color:var(--warn); color:var(--warn);}
+
+  /* ---------- next step + rest + misc ---------- */
+  .next{display:flex; align-items:center; gap:12px; padding:14px; border-radius:12px; margin:6px 0 18px;
+        background:var(--accent-soft); border:1px solid rgba(255,122,47,.45);}
+  .next p{margin:0; flex:1; font-weight:600;}
+  .next .abtn{flex:0 0 auto;}
+  .seghelp{font-size:13.5px; color:var(--dim); margin:-4px 0 16px;}
+  .clearrow{display:flex; justify-content:center; margin:22px 0 6px;}
+  .clearrow button{background:none; border:0; color:var(--dim); font-size:14px; text-decoration:underline; cursor:pointer; min-height:40px;}
+  .rest{padding:28px 6px; text-align:center;}
+  .rest h2{font-family:'Bungee',sans-serif; font-weight:400; font-size:30px; margin:14px 0 8px;}
+  .rest p{color:var(--dim); max-width:34ch; margin:0 auto 8px;}
+  .note{font-size:13.5px; color:var(--dim); background:var(--panel); border:1px solid var(--rule); border-radius:12px; padding:12px 14px; margin-top:10px;}
   .note b{color:var(--ink);}
-  .ph{border:1px dashed var(--line); border-radius:12px; padding:28px 16px; text-align:center;
-      background:var(--card); margin:8px 0;}
-  .ph h3{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:19px;
-         letter-spacing:.08em; text-transform:uppercase; margin:0 0 6px;}
-  .ph p{color:var(--dim); font-size:13.5px; margin:0;}
-  .info h3{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px;
-           letter-spacing:.1em; text-transform:uppercase; margin:20px 0 6px; color:var(--accent);}
-  .info p, .info li{font-size:14.5px;}
+  .info h3{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:20px; margin:22px 0 6px;}
+  .info p,.info li{font-size:15px;}
   .info .d{color:var(--dim);}
   .info ul{margin:4px 0 0; padding-left:18px;}
-  .rest{padding:40px 10px; text-align:center;}
-  .rest h2{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:28px;
-           letter-spacing:.06em; text-transform:uppercase;}
-  .rest p{color:var(--dim);}
-  .bottombar{position:fixed; left:0; right:0; bottom:0; z-index:60; background:var(--card);
-             border-top:1px solid var(--line); display:flex; align-items:center; gap:14px;
+  .infohead{display:flex; align-items:center; gap:12px; margin-bottom:6px;}
+  .infohead .wm{font-size:20px;}
+
+  /* ---------- bottom bar ---------- */
+  .bottombar{position:fixed; left:0; right:0; bottom:0; z-index:60; background:rgba(21,29,49,.97);
+             -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-top:1px solid var(--rule);
              padding:10px 14px calc(10px + env(safe-area-inset-bottom));}
+  .bbin{display:flex; align-items:center; gap:12px; max-width:560px; margin:0 auto;}
   .prog{flex:1; min-width:0;}
-  .prog .lab{font-family:'Barlow Condensed',sans-serif; font-weight:600; font-size:13px;
-             letter-spacing:.1em; text-transform:uppercase; color:var(--dim); margin-bottom:5px;}
-  .prog .lab b{color:var(--ink);}
-  .bar{height:6px; border-radius:3px; background:var(--card2); overflow:hidden;}
-  .bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,#5BC0EB,#FF7A2F); border-radius:3px; box-shadow:0 0 8px rgba(255,122,47,.6);}
-  .timerbtn{flex:0 0 auto; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:17px;
-            letter-spacing:.06em; text-transform:uppercase; color:#0B0F1A; background:var(--accent); box-shadow:0 0 14px rgba(255,122,47,.35);
-            border:none; border-radius:999px; padding:12px 20px; min-width:118px; cursor:pointer;}
-  .timerbtn.running{background:var(--card2); color:var(--accent); border:1px solid var(--accent);}
-  .timerbtn.donef{background:#FF7A2F; color:#0B0F1A;}
+  .prog .lab{font-size:13px; color:var(--dim); margin-bottom:6px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .prog .lab b{color:var(--ink); font-weight:600;}
+  .bar{height:6px; border-radius:3px; background:var(--raised); overflow:hidden;}
+  .bar i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--tide),var(--accent)); border-radius:3px;}
+  .timerbtn{flex:0 0 auto; min-width:116px; min-height:48px; border-radius:12px; border:0; background:var(--accent); color:#1A0E06;
+            font-family:'VT323',monospace; font-size:24px; letter-spacing:.04em; cursor:pointer;}
+  .timerbtn.running{background:var(--raised); color:var(--accent); border:1px solid var(--accent);}
+  .timerbtn.donef{background:var(--tide); color:#06131C;}
 
-  /* spine motifs */
-  .spinemark{position:absolute; right:10px; top:calc(6px + env(safe-area-inset-top));
-             opacity:.16; pointer-events:none;}
-  .brandwrap{position:relative; display:grid; grid-template-columns:auto 1fr auto; align-items:center;
-             gap:8px; padding:9px 0 8px;
-             background:radial-gradient(ellipse at 50% 50%, rgba(255,122,47,.05) 0%, rgba(255,122,47,0) 70%);}
-  .brandwrap::before,.brandwrap::after{content:""; position:absolute; left:-14px; right:-14px; height:1px;
-             background:linear-gradient(90deg, transparent, #5BC0EB 8%, #FF7A2F 45%, #FF5C7A 80%, transparent);
-             opacity:.55; box-shadow:0 0 6px rgba(255,122,47,.5);}
-  .brandwrap::before{top:0;} .brandwrap::after{bottom:0;}
-  .blockhead .vert{flex:0 0 auto; opacity:.75;}
-  .heroband{display:flex; align-items:center; gap:12px;
-            background:linear-gradient(90deg, var(--accent-soft), var(--card) 65%);
-            border:1px solid var(--line); border-left:3px solid var(--accent);
-            border-radius:12px; padding:12px 14px; margin:0 0 12px;}
-  .heroband .txt{flex:1; min-width:0;}
-  .heroband .lbl{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:11.5px;
-                 letter-spacing:.16em; text-transform:uppercase; color:var(--accent); margin-bottom:2px;}
-  .heroband .cue{font-size:13px; color:var(--ink); line-height:1.35;}
-  .segwatch{display:flex; align-items:flex-start; gap:10px; background:var(--accent-soft);
-            border:1px solid var(--line); border-radius:12px; padding:11px 13px; margin:14px 0 4px;}
-  .segwatch .t{font-size:12.5px; color:var(--ink);}
-  .segwatch .t b{color:var(--accent);}
-  .divider{display:flex; align-items:center; justify-content:center; margin:22px 0 6px; opacity:.3;}
-
-
-  /* evolution performance training banner */
-  .epbanner{position:relative; text-align:center; padding:2px 4px; margin:0;}
-  .epbanner .ep{font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px;
-                letter-spacing:.13em; text-transform:uppercase; color:var(--accent); margin:0;
-                line-height:1.04;}
-  .epbanner .by{font-family:'Barlow',sans-serif; font-weight:500; font-size:8.5px;
-                letter-spacing:.2em; text-transform:uppercase; color:var(--dim); margin-top:6px;}
-
-  @keyframes epglow{
-    0%,100%{text-shadow:0 1px 0 #0B0F1A, 0 0 8px rgba(255,122,47,.35);}
-    50%{text-shadow:0 1px 0 #0B0F1A, 0 0 13px rgba(255,122,47,.6);}
-  }
-  @media (prefers-reduced-motion: reduce){ .epbanner .ep{animation:none;} }
-
-
-  /* ===== retro CRT layer ===== */
-  body::before{content:""; position:fixed; inset:0; z-index:200; pointer-events:none;
-    background:repeating-linear-gradient(180deg, rgba(0,0,0,0) 0px, rgba(0,0,0,0) 2px,
-               rgba(0,0,0,.26) 3px, rgba(0,0,0,.26) 4px);
-    mix-blend-mode:multiply; opacity:.55;}
-  body::after{content:""; position:fixed; inset:0; z-index:201; pointer-events:none;
-    background:radial-gradient(ellipse at 50% 45%, rgba(0,0,0,0) 52%, rgba(0,0,0,.55) 100%);}
-  @keyframes flicker{0%,96%,100%{opacity:1;}97%{opacity:.92;}98%{opacity:.98;}99%{opacity:.9;}}
-  header{animation:flicker 7s steps(1) infinite;}
-  /* chunky retro type */
-  .brand h1{font-family:'Bungee',sans-serif !important; font-size:9.5px !important;
-            letter-spacing:.01em !important; line-height:1.42 !important; color:#9FB4D6 !important;}
-  .epbanner .ep{font-family:'Bungee',sans-serif !important; font-size:14.5px !important;
-                letter-spacing:.02em !important; line-height:1.24 !important;
-                color:#FFB27A !important;
-                text-shadow:0 1px 0 #0B0F1A, 0 0 10px rgba(255,122,47,.45) !important;
-                animation:epglow 4.2s ease-in-out infinite;}
-  .epbanner .by{font-family:'VT323',monospace !important; font-size:14px !important;
-                letter-spacing:.18em !important; color:var(--amber) !important;
-                text-shadow:0 0 6px rgba(91,192,235,.7);}
-  .ex .rx{font-family:'VT323',monospace !important; font-size:29px !important;
-          letter-spacing:.02em !important; line-height:1;}
-  .prog .lab{font-family:'VT323',monospace !important; font-size:17px !important; letter-spacing:.1em !important;}
-  .timerbtn{font-family:'VT323',monospace !important; font-size:22px !important; letter-spacing:.08em !important;}
-  .wk{font-family:'VT323',monospace !important; font-size:20px !important;}
-  .railtxt,.footspine .ft{font-family:'Bungee',sans-serif !important; letter-spacing:.14em !important;}
-  /* hard-edged retro chrome */
-  .ex,.wk,.tab,details,.note,.heroband,.segwatch,.ph,.segbar{border-radius:3px !important;}
-  .tick{border-radius:2px !important;}
-  .timerbtn{border-radius:3px !important;}
-  .bar,.bar i{border-radius:0 !important;}
-  .ex{border-left:3px solid var(--line);}
-  .ex.done{border-left-color:var(--accent);}
-  .badge{font-family:'VT323',monospace !important; font-size:19px !important; color:var(--amber);}
-  .blockhead{color:var(--amber);}
-  .blockhead::after{background:linear-gradient(90deg, var(--amber), var(--line) 45%) !important;}
-  .heroband .lbl{color:var(--amber);}
-  .chip{border-radius:2px !important; font-family:'VT323',monospace; font-size:15px;}
-
-  .blocktip{font-family:'VT323',monospace; font-size:15.5px; line-height:1.25; color:var(--amber);
-            background:var(--card); border-left:3px solid var(--amber); border-radius:3px;
-            padding:7px 10px; margin:-2px 0 9px; opacity:.92;}
-  .ex .tip{font-family:'VT323',monospace; font-size:15px; line-height:1.2; color:var(--accent);
-           margin-top:4px; opacity:.85;}
-
-  .phaselbl{font-family:'VT323',monospace; font-size:16px; letter-spacing:.08em; color:var(--dim);
-            margin:-4px 0 8px; text-transform:uppercase;}
-  .phaselbl b{color:var(--accent); font-weight:400;}
-  .chips{display:flex; gap:5px; flex-wrap:wrap; justify-content:flex-end;}
-  .daynote{font-family:'VT323',monospace; font-size:16px; line-height:1.25; color:var(--ink);
-           background:var(--card); border:1px solid var(--line); border-radius:3px; padding:8px 10px; margin:0 0 6px;}
-  /* side spine rails */
-  .rail{position:fixed; top:0; bottom:0; width:78px; display:none; align-items:center;
-        justify-content:center; pointer-events:none; z-index:5;}
-  .rail.l{left:0;} .rail.r{right:0;}
-  .railin{display:flex; flex-direction:column; align-items:center; gap:14px;
-          filter:drop-shadow(0 0 3px rgba(255,122,47,.45));
-          animation:figglow 3.4s ease-in-out infinite;}
-  .railtxt{font-weight:700; font-size:12px; letter-spacing:.22em; text-transform:uppercase;
-           color:#FFB27A; writing-mode:vertical-rl; text-orientation:mixed;
-           text-shadow:0 1px 0 #0B0F1A, 0 0 9px rgba(255,122,47,.4);}
-  .rail.l .railtxt{transform:rotate(180deg);}
-  .rail.r .railin{transform:scaleX(-1);}
-  .rail.r .railtxt{transform:scaleX(-1);}
-  @media (min-width:820px){ .rail{display:flex;} }
-  /* mobile footer spine */
-  .footspine{display:flex; align-items:center; justify-content:center; gap:16px;
-             margin:26px 0 6px; opacity:.9;
-             filter:drop-shadow(0 0 3px rgba(255,122,47,.4));
-             animation:figglow 3.4s ease-in-out infinite;}
-  .footspine .ft{font-weight:700; font-size:13px; letter-spacing:.2em; text-transform:uppercase;
-                 color:#FFB27A; text-shadow:0 1px 0 #0B0F1A, 0 0 9px rgba(255,122,47,.4);}
-  @media (min-width:820px){ .footspine{display:none;} }
-  /* runner hero */
-  .runner{pointer-events:none; line-height:0;}
-  .markrow{display:flex; align-items:center; gap:9px;}
-  .markrow svg{display:block;}
-  .runner svg{display:block;}
-  @keyframes figglow{
-    0%,100%{filter:drop-shadow(0 0 2px rgba(255,122,47,.5));}
-    50%{filter:drop-shadow(0 0 5px rgba(255,122,47,.75));}
-  }
-  .runner svg{animation:figglow 3.4s ease-in-out infinite;}
-  /* segment + card animations */
-  @keyframes segIn{from{opacity:0; transform:translateY(8px);}to{opacity:1; transform:translateY(0);}}
-  .animseg > *{animation:segIn 260ms cubic-bezier(.22,.9,.3,1) both;}
-  .animseg > *:nth-child(1){animation-delay:0ms;}
-  .animseg > *:nth-child(2){animation-delay:26ms;}
-  .animseg > *:nth-child(3){animation-delay:52ms;}
-  .animseg > *:nth-child(4){animation-delay:78ms;}
-  .animseg > *:nth-child(5){animation-delay:104ms;}
-  .animseg > *:nth-child(6){animation-delay:130ms;}
-  .animseg > *:nth-child(7){animation-delay:156ms;}
-  .animseg > *:nth-child(8){animation-delay:182ms;}
-  .animseg > *:nth-child(n+9){animation-delay:200ms;}
-  @keyframes tickPop{0%{transform:scale(1);}40%{transform:scale(1.35);}100%{transform:scale(1);}}
-  @keyframes cardFlash{0%{box-shadow:0 0 0 0 rgba(255,122,47,.55);}100%{box-shadow:0 0 0 14px rgba(255,122,47,0);}}
-  .ex.justdone{animation:cardFlash 480ms ease-out;}
-  .ex.justdone .tick{animation:tickPop 340ms cubic-bezier(.3,1.4,.5,1);}
-  @media (prefers-reduced-motion: reduce){
-    .runner svg,.animseg > *,.ex.justdone,.ex.justdone .tick{animation:none !important;}
-  }
   @media (prefers-reduced-motion: no-preference){
-    .ex,.wk,.tab,.seg,.bar i{transition:background .12s ease,opacity .12s ease,color .12s ease,width .25s ease;}
+    .ex,.day,.wk,.rail .ln i,.bar i{transition:background .15s ease,border-color .15s ease,width .3s ease;}
+    .ex.justdone .chk span{animation:tickPop 320ms cubic-bezier(.3,1.4,.5,1);}
+    @keyframes tickPop{0%{transform:scale(.7)}100%{transform:scale(1)}}
   }
 
   /* ---------- journal + log sheet ---------- */
@@ -323,38 +230,35 @@
   .jent .q{font-size:13px; margin-top:4px; font-style:italic;}
   .jempty{color:var(--dim); text-align:center; padding:28px 12px;}
   .jacts{display:flex; gap:8px; margin:16px 0 8px;}
+
+  /* journal: sentence case to match the rest of the app */
+  .btn{text-transform:none !important; letter-spacing:.01em !important; font-weight:600 !important;}
+  .tile span{text-transform:none !important; letter-spacing:0 !important; font-size:12px !important;}
+  .jnav .rng small{text-transform:none !important; letter-spacing:0 !important; font-size:13px !important;}
+  .jday{text-transform:none !important; letter-spacing:0 !important; font-size:18px !important;}
+  .sheet .fl{text-transform:none !important; letter-spacing:0 !important; font-size:15px !important;}
+  .tiles .tile b{font-family:'VT323',monospace; font-weight:400;}
 </style>
 </head>
 <body>
-<header>
-  <div class="brandwrap"><div class="brand">
-    <h1 class="ttl">Spine-Safe<br>Strength Rehab<br><span>Phase IV</span></h1>
-    <div class="sub" id="todayLabel"></div>
+<header class="top">
+  <div class="bar1">
+    <div class="mark" id="mark"></div>
+    <div class="wm">Evolution<small>Phase IV</small></div>
+    <button class="wkbtn" id="wkBtn" onclick="toggleWeeks()" aria-expanded="false" aria-controls="weeks">Week 1</button>
   </div>
-  <div class="epbanner">
-    <div class="rule t"></div>
-    <div class="ep">Evolution<br>Performance Training</div>
-    <div class="by">by Luke Abercrombie</div>
-    <div class="rule b"></div>
-  </div>
-  <div class="runner" id="runner"></div></div>
-  <div class="weekbar">
-    <div class="lbl">Week</div>
-    <div class="weeks" id="weeks"></div>
-  </div>
-  <div class="phaselbl" id="phaseLbl"></div>
-  <div class="tabs" id="tabs"></div>
+  <div class="weeks" id="weeks"></div>
+  <div class="wkphase" id="wkPhase"></div>
+  <nav class="days" id="tabs" aria-label="Days"></nav>
 </header>
-<div class="rail l"><div class="railin" id="railL"></div></div>
-<div class="rail r"><div class="railin" id="railR"></div></div>
 <main id="main"></main>
-<div class="bottombar">
+<div class="bottombar"><div class="bbin">
   <div class="prog">
     <div class="lab" id="progLab">—</div>
     <div class="bar"><i id="progFill"></i></div>
   </div>
   <button class="timerbtn" id="timerBtn" onclick="timerTap()">Rest 90s</button>
-</div>
+</div></div>
 <div id="sheet" class="sheetwrap" hidden onclick="if(event.target===this)closeLog()"><div class="sheet" id="sheetBody"></div></div>
 <script>
 
@@ -606,7 +510,7 @@ const DAYS={
 /* weeks 1–2: blocks 4 and 5 run 2 sets instead of 3 (add the 3rd set back in week 3) */
 Object.keys(DAYS).forEach(k=>DAYS[k].lift.forEach((b,bi)=>{ if(bi<3) return;
   b.items.forEach(it=>{ for(const wi of [0,1]){ it.w[wi]=it.w[wi].replace(/^3 ×/,"2 ×"); } }); }));
-const TABS=[{id:"mon",nm:"Mon"},{id:"tue",nm:"Tue"},{id:"wed",nm:"Wed"},{id:"thu",nm:"Thu"},{id:"fri",nm:"Fri"},{id:"sat",nm:"Sat"},{id:"sun",nm:"Sun"},{id:"log",nm:"Journal"},{id:"info",nm:"Info"}];
+const TABS=[{id:"mon",nm:"Mon"},{id:"tue",nm:"Tue"},{id:"wed",nm:"Wed"},{id:"thu",nm:"Thu"},{id:"fri",nm:"Fri"},{id:"sat",nm:"Sat"},{id:"sun",nm:"Sun"},{id:"log",nm:"Log"},{id:"info",nm:"Info"}];
 const SEGNAMES={prehab:"Prehab",lift:"Lift",rehab:"Rehab",tat:"TAT"};
 /* ---------- block-level spine rules ---------- */
 const BLOCK_TIPS={
@@ -912,101 +816,130 @@ const $=id=>document.getElementById(id);
 
 function segData(){
   const k=DAYS[day]&&DAYS[day].kind;
-  if(seg==="prehab") return k==="upper"?PREHAB_UP:PREHAB_LO;
-  if(seg==="rehab") return k==="upper"?REHAB_UP:REHAB_LO;
+  if(seg==="prehab"){ const p=k==="upper"?PREHAB_UP:PREHAB_LO;
+    return [B("Warm-up",[F("W1","Flat Walk","10 min","Easy pace, tall posture — just get warm"),JOINTS.items[0]])].concat(p.slice(1)); }
+  if(seg==="rehab"){ const r=k==="upper"?REHAB_UP:REHAB_LO;
+    const fin=k==="upper"?F("C1","Incline Walk","10 min","Brisk, tall, no holding the rails"):F("C1","Stair Stepper","10 min","Easy steady pace, stand tall, light touch on the rails");
+    return [B("Finisher",[fin])].concat(r); }
   if(seg==="lift") return DAYS[day].lift;
   return null;
 }
+const SEGORDER=["prehab","lift","rehab"];
+const NEXTTXT={prehab:["Prehab done.","Start the lift"],lift:["Lift done.","Start the finisher + rehab"],rehab:["Session complete. Nice work.",""]};
+function segCount(s){ const keep=seg; seg=s; const data=segData(); seg=keep; let t=0,d=0;
+  data.forEach(b=>b.items.forEach(i=>{t++; if(done[day+"-"+s+"-"+i.id]) d++;})); return [d,t]; }
+function firstOpenSeg(){ const d=DAYS[day]; if(!d) return "lift";
+  for(const s of SEGORDER){ if(!d.segs.includes(s)) continue; const [a,b]=segCount(s); if(a<b) return s; } return "lift"; }
 function renderWeeks(){
-  $("weeks").innerHTML=WEEKS.map((l,i)=>`<button class="wk ${i===week?'active':''}" onclick="setWeek(${i})">${l}</button>`).join("");
-  $("phaseLbl").innerHTML=`<b>${WEEK_PHASE[week]}</b> · week ${week+1} of 7`+(week===6?" · half the sets, ~20% lighter":"");
+  $("weeks").innerHTML=WEEKS.map((l,i)=>`<button class="wk ${i===week?'active':''}" onclick="setWeek(${i})" aria-pressed="${i===week}">${l}</button>`).join("");
+  $("wkBtn").innerHTML=`Week <b>${week+1}</b> ${WEEK_PHASE[week]}<span class="car">▾</span>`;
+  $("wkPhase").textContent=week===6?"Deload week: half the sets, about 20% lighter.":`${WEEK_PHASE[week]} phase, week ${week+1} of 7.`;
 }
+const TODAY_ID=["sun","mon","tue","wed","thu","fri","sat"][new Date().getDay()];
 function renderTabs(){
-  $("tabs").innerHTML=TABS.map(t=>`<button class="tab ${t.id===day?'active':''}" onclick="setDay('${t.id}')">${t.nm}</button>`).join("");
-  try{ const a=$("tabs").querySelector(".tab.active"); if(a&&a.scrollIntoView) a.scrollIntoView({inline:"center",block:"nearest"}); }catch(e){}
+  $("tabs").innerHTML=TABS.map(t=>{ const util=t.id==="log"||t.id==="info";
+    const cls=["day", t.id===day?"active":"", t.id===TODAY_ID?"today":"", (!util&&!DAYS[t.id])?"off":"", util?"util":""].join(" ");
+    return `<button class="${cls}" onclick="setDay('${t.id}')" aria-current="${t.id===day?'page':'false'}">${t.nm}<span class="dot"></span></button>`;}).join("");
+  try{ const a=$("tabs").querySelector(".day.active"); if(a&&a.scrollIntoView) a.scrollIntoView({inline:"center",block:"nearest"}); }catch(e){}
 }
+let openId=null;
 function exCard(item){
-  const k=day+"-"+seg+"-"+item.id, isDone=!!done[k], tip=tipFor(item.nm);
-  return `<div class="ex ${isDone?'done':''}" data-ex="${item.id}" role="button" tabindex="0" onclick="toggle('${item.id}')" onkeydown="if(event.target===event.currentTarget&&(event.key==='Enter'||event.key===' ')){event.preventDefault();toggle('${item.id}')}">
-    <div class="badge">${item.id}</div>
-    <div class="body"><div class="nm">${item.nm}</div><div class="rx">${item.w[week]}</div>
-    ${item.cue?`<div class="cue">${item.cue}</div>`:''}
-    ${tip?`<div class="tip">▸ ${tip}</div>`:''}
-    ${logBtn(item)}</div>
-    <div class="tick">✓</div></div>`;
+  const k=day+"-"+seg+"-"+item.id, isDone=!!done[k], tip=tipFor(item.nm), e=log[logKey(item.id)];
+  const isOpen=openId===item.id;
+  const tipShow=tip&&item.cue&&tip.toLowerCase().slice(0,24)!==item.cue.toLowerCase().slice(0,24);
+  return `<div class="ex ${isDone?'done':''} ${isOpen?'open':''}" data-ex="${item.id}">
+    <div class="head">
+      <button class="chk" onclick="toggle('${item.id}')" aria-label="${isDone?'Mark not done':'Mark done'}: ${esc(item.nm)}" aria-pressed="${isDone}"><span>✓</span></button>
+      <button class="row" onclick="expand('${item.id}')" aria-expanded="${isOpen}">
+        <span class="nmw"><span class="nm">${esc(item.nm)}</span>${e?`<span class="lg ${isFlag(e)?'flag':''}">${logSummary(e)}</span>`:''}</span>
+        <span class="rx">${esc(item.w[week])}</span>
+      </button>
+    </div>
+    <div class="more">
+      ${item.cue?`<p>${esc(item.cue)}</p>`:''}
+      ${tipShow?`<p class="tipl">${esc(tip)}</p>`:(!item.cue&&tip?`<p>${esc(tip)}</p>`:'')}
+      <div class="acts"><button class="abtn ${e&&isFlag(e)?'flag':''}" onclick="openLog('${item.id}')">${e?'Edit log':'Log weight + back check'}</button></div>
+    </div>
+  </div>`;
 }
 function updateBar(dn,tot,label){
-  if(tot===null||tot===0){ $("progLab").innerHTML=label; $("progFill").style.width="0%"; return; }
-  $("progLab").innerHTML=`<b>${label}</b> · ${dn}/${tot}`;
+  const bar=document.querySelector(".bottombar .bar");
+  $("timerBtn").style.display=(tot===null||tot===0)?"none":"";
+  if(tot===null||tot===0){ $("progLab").innerHTML=`<b>${label}</b>`; $("progFill").style.width="0%"; if(bar) bar.style.visibility="hidden"; return; }
+  if(bar) bar.style.visibility="visible";
+  $("progLab").innerHTML=`<b>${label}</b>, ${dn} of ${tot} done`;
   $("progFill").style.width=Math.round(100*dn/tot)+"%";
+}
+function notesHTML(d){
+  const parts=[];
+  if(seg==="lift"&&d.note) parts.push(`<p>${esc(d.note)}</p>`);
+  if(seg==="prehab") parts.push(`<p>Walk, then joint rotations, then run the prehab as a circuit, 2 rounds. About 20 minutes with the walk.</p>`);
+  if(seg==="rehab") parts.push(`<p>Finisher first, then stretch while you're warm. A mild pull, never pain. Right side first on single-side stretches.</p>`);
+  parts.push(`<p class="dim">${esc(cueFor(seg))}</p>`);
+  parts.push(`<p class="warnline">Local ache that fades within 24 hours is fine. Anything travelling into the glute or down the leg: stop that exercise and tell your PT.</p>`);
+  return `<details class="notes"><summary>Notes for today<span class="car">▾</span></summary><div class="nb">${parts.join("")}</div></details>`;
 }
 function render(){
   const main=$("main");
-  if(day==="info"){ main.innerHTML=infoHTML(); updateBar(null,null,"Phase IV · Info"); return; }
+  if(day==="info"){ main.innerHTML=infoHTML(); updateBar(null,null,"Program guide"); return; }
   if(day==="log"){ main.innerHTML=journalHTML(); updateBar(null,null,"Journal"); return; }
   if(!DAYS[day]){
     const nm={tue:"Tuesday",fri:"Friday"}[day]||"Rest";
-    main.innerHTML=`<div class="rest">${SPINE_ICON(30,74,.9)}<h2 style="margin-top:14px">${nm} — Rest</h2>
-      <p>Full off day — sleep is the training. Recovery is when the disc actually heals. Optional: an easy 20–30 minute walk and some light stretching — nothing hard.</p></div>`;
-    updateBar(null,null,nm+" · Rest"); return;
+    main.innerHTML=`<div class="rest">${SPINE_ICON(30,74,.9)}<h2>${nm}</h2><p>Rest day. Sleep is the training today, and recovery is when the disc heals.</p><p>Optional: an easy 20–30 minute walk and some light stretching.</p></div>`;
+    updateBar(null,null,nm+", rest day"); return;
   }
   const d=DAYS[day];
   if(!d.segs.includes(seg)) seg=d.segs.includes("lift")?"lift":d.segs[0];
-  const chips=(week===6?'<span class="chip">Deload</span>':'')
-    +(d.stress?`<span class="chip">${d.stress}</span>`:'');
-  let html=`<div class="dayhead"><h2>${d.label} <span style="color:var(--dim);font-size:15px">· ${d.tag}</span></h2><div class="chips">${chips}</div></div>
-  <p class="flow"><b>Flow:</b> ${d.flow}</p>`;
-  if(d.segs.length>1){
-    html+=`<div class="segbar">`+d.segs.map(s=>`<button class="seg ${s===seg?'active':''}" onclick="setSeg('${s}')">${SEGNAMES[s]}</button>`).join("")+`</div>`;
-  }
-  if(seg==="tat"){
-    html+=`<div class="ph">${SPINE_ICON(26,62,.9)}<h3 style="margin-top:10px">Training @ TAT</h3><p>To be filled in</p></div>`;
-    main.innerHTML=`<div class="animseg">`+html+`</div>`; updateBar(null,null,d.label+" · TAT"); return;
-  }
-  html+=`<div class="heroband">${SPINE_DISC}<div class="txt"><div class="lbl">Spine-safe rule</div><div class="cue">${cueFor(seg)}</div></div></div>`;
-  if(seg==="lift"&&d.note) html+=`<div class="daynote">${d.note}</div>`;
-  const data=segData();
-  let tot=0,dn=0;
-  data.forEach(b=>{
+  let html=`<div class="hero"><div><h1 class="dayname">${d.label}</h1><p class="daytag">${d.tag}</p></div>
+    ${week===6?'<span class="pill tide">Deload</span>':(day===TODAY_ID?'<span class="pill">Today</span>':'')}</div>`;
+  html+=`<ol class="rail">`+SEGORDER.filter(s=>d.segs.includes(s)).map(s=>{ const [a,b]=segCount(s);
+    return `<li class="${s===seg?'active':''} ${a===b?'full':''}"><button onclick="setSeg('${s}')" aria-current="${s===seg?'step':'false'}">
+      <span class="ln"><i style="width:${Math.round(100*a/b)}%"></i></span><span class="lb">${SEGNAMES[s]}</span><span class="ct">${a}/${b}</span></button></li>`;}).join("")+`</ol>`;
+  html+=notesHTML(d);
+  const data=segData(); let tot=0,dn=0;
+  data.forEach((b,bi)=>{
+    const bd=b.items.filter(i=>done[day+"-"+seg+"-"+i.id]).length;
+    const m=b.h.match(/^Block (\d) · (.*)$/); const num=m?m[1]:""; const title=(m?m[2]:b.h.replace(/^Start · /,"")).replace(/ · /g,", ").replace(/ — /g,", ");
     const bt=BLOCK_TIPS[b.h];
-    html+=`<div class="blockhead">${SPINE_VERT}${b.h}</div>`+(bt?`<div class="blocktip">${bt}</div>`:"")+b.items.map(exCard).join("");
-    tot+=b.items.length; dn+=b.items.filter(i=>done[day+"-"+seg+"-"+i.id]).length;
+    html+=`<section class="blk"><h3>${num?`<span class="n">${num}</span>`:''}${esc(title)}<span class="cnt ${bd===b.items.length?'full':''}">${bd}/${b.items.length}</span></h3>`
+      +(bt?`<p class="bt">${esc(bt)}</p>`:'')+b.items.map(exCard).join("")+`</section>`;
+    tot+=b.items.length; dn+=bd;
   });
-  if(seg==="prehab") html+=`<div class="note">Joint rotations first, then run the prehab as a circuit, 2 rounds — the circuit is the rest. About 10–12 minutes.</div>`;
-  if(seg==="rehab")  html+=`<div class="note">About 12–15 minutes of stretching and mobility. Ease into every stretch — a mild pull, never pain. Right side first on single-side stretches.</div>`;
-  html+=`<div class="segwatch">${SPINE_DISC}<div class="t"><b>Watch for:</b> pain that stays local and fades in 24h is the back adapting. Anything travelling into the glute or down the leg — stop, regress, tell your PT.</div></div>`;
-  html+=`<div class="clearrow"><a href="#" onclick="clearSeg(event)">Clear ${SEGNAMES[seg]} checks</a></div>`;
-  html+=`<div class="footspine">${SPINE_ANAT.replace('width="54" height="248"','width="26" height="120"')}<div class="ft">Pain Free Movement</div></div>`;
-  main.innerHTML=`<div class="animseg">`+html+`</div>`;
-  updateBar(dn,tot,d.label+" · "+SEGNAMES[seg]);
+  if(tot&&dn===tot){ const nx=NEXTTXT[seg]; const i=SEGORDER.indexOf(seg); const ns=SEGORDER[i+1];
+    html+=`<div class="next"><p>${nx[0]}</p>${ns&&d.segs.includes(ns)?`<button class="abtn pri" onclick="setSeg('${ns}');window.scrollTo(0,0)">${nx[1]}</button>`:''}</div>`; }
+  html+=`<div class="clearrow"><button onclick="clearSeg(event)">Clear ${SEGNAMES[seg].toLowerCase()} checks</button></div>`;
+  main.innerHTML=html;
+  updateBar(dn,tot,SEGNAMES[seg]);
 }
 function infoHTML(){
-  return `<div class="info"><div style="text-align:center;padding:6px 0 2px">${SPINE_ICON(28,68,.9)}</div>
+  return `<div class="info"><div class="infohead">${SPINE_ICON(22,54,.95)}<div class="wm">Evolution Performance Training<small>Phase IV, by Luke Abercrombie</small></div></div>
   <h3>The 7-week shape</h3><ul>
-   <li><span class="d">Wk 1–2 · Learn.</span> New exercises — own the positions before adding load. Blocks 4 and 5 run 2 sets instead of 3 while the back settles.</li>
-   <li><span class="d">Wk 3–4 · Build.</span> Reps hold, load climbs, and blocks 4 and 5 go back to 3 sets — if your Journal shows back pain at 0–2 and no nerve symptoms. Bench moves to doubles.</li>
-   <li><span class="d">Wk 5–6 · Peak.</span> Heaviest loads of the phase. Bench moves to singles.</li>
-   <li><span class="d">Wk 7 · Deload.</span> <b>Mandatory.</b> Half the sets, ~20% lighter, every rep fast.</li></ul>
-  <h3>Weekly rhythm</h3><p>Mon lower · Wed upper · Thu lower · Sat power + carries · Sun bench. Tue and Fri are full off days.</p>
-  <p><b>Lower days:</b> 10' flat walk → joint rotations → lower prehab → lift → 10' stair stepper → lower rehab.<br><b>Upper days:</b> 10' flat walk → joint rotations → upper prehab → lift → 10' incline walk → upper rehab.</p>
-  <p>45° back extension Mon + Sat · GHD Wed + Thu · Jefferson curl Mon · seated good morning Mon + Thu · core every day · calves Mon + Thu · neck Mon + Thu · forearms Wed + Sun · all bench on Sunday.</p>
-  <h3>Bench wave (Sunday)</h3><ul>
-   <li>Wk 1–2: 7 × 3 at RPE 7–8</li><li>Wk 3–4: 7 × 2 at RPE 8</li><li>Wk 5–6: 6 × 1 at RPE 8–9</li><li>Wk 7: 3 × 3 light</li></ul>
-  <p class="d">RPE 8 = about 2 reps left in the tank. Warm-up sets don't count. Log every top set in the Journal.</p>
-  <h3>Journal</h3><p>Tap <b>+ Log</b> on any exercise to record the weight, how hard it was, low-back pain (0–10) and nerve symptoms. Logging also checks it off. The Journal tab shows the week, flags back pain 4+ or any nerve symptoms, and can copy a summary or export a CSV for your PT.</p>
+   <li><b>Weeks 1–2, learn.</b> <span class="d">Own the positions before adding load. Blocks 4 and 5 run 2 sets instead of 3 while the back settles.</span></li>
+   <li><b>Weeks 3–4, build.</b> <span class="d">Load climbs and blocks 4 and 5 go back to 3 sets, if your Journal shows back pain at 0–2 and no nerve symptoms. Bench moves to doubles.</span></li>
+   <li><b>Weeks 5–6, peak.</b> <span class="d">Heaviest loads of the phase. Bench moves to singles.</span></li>
+   <li><b>Week 7, deload.</b> <span class="d">Mandatory. Half the sets, about 20% lighter, every rep fast.</span></li></ul>
+  <h3>Your week</h3><p>Monday lower, Wednesday upper, Thursday lower, Saturday power and carries, Sunday bench. Tuesday and Friday are off.</p>
+  <p class="d">Each day runs in order: walk and prehab, the lift, then the finisher (stair stepper on lower days, incline walk on upper days) and rehab. The bar at the top of each day tracks all three.</p>
+  <p class="d">45° back extension Mon and Sat. GHD Wed and Thu. Jefferson curl Mon. Seated good morning Mon and Thu. Calves Mon and Thu. Neck Mon and Thu. Forearms Wed and Sun. All bench on Sunday. Core every day.</p>
+  <h3>Bench wave on Sunday</h3><ul>
+   <li>Weeks 1–2: 7 × 3 at RPE 7–8</li><li>Weeks 3–4: 7 × 2 at RPE 8</li><li>Weeks 5–6: 6 × 1 at RPE 8–9</li><li>Week 7: 3 × 3, light</li></ul>
+  <p class="d">RPE 8 means about 2 reps left in the tank. Warm-up sets don't count. Log every top set.</p>
+  <h3>Logging</h3><p>Tap an exercise to see its cues and log the weight, how hard it was, low-back pain (0–10) and nerve symptoms. Logging also checks it off. The Journal shows your week, flags back pain of 4+ or any nerve symptoms, and can copy a summary or export a CSV for your PT.</p>
   <h3>Right-leg rule</h3><p>Right leg first on every single-leg set, plus one extra right set on the main single-leg lift each lower day, until the sides even out.</p>
-  <h3>Disc rules</h3><p>Back work stops at the first hint of pain. Anything travelling into the glute or down the leg — stop that exercise and tell your PT. The ones to watch most: the rotation throw and banded rotation, KB swing, body fold, the Jefferson curl (Mon), the seated good mornings and the GHD hold with rows. If Monday- or Thursday-morning stiffness climbs, cut those first.</p>
+  <h3>Disc rules</h3><p>Back work stops at the first hint of pain. Anything travelling into the glute or down the leg: stop that exercise and tell your PT. Watch these most: the rotation throw and banded rotation, KB swing, body fold, Monday's Jefferson curl, the seated good mornings and the GHD hold with rows. If Monday- or Thursday-morning stiffness climbs, cut those first.</p>
   <h3>Fuel</h3><p>About 3,750 calories a day: 230g protein, 100g fat, 480g carbs. Aim to gain 0.25–0.5 lb a week on your weekly average weight.</p>
   </div>`;
 }
+window.toggleWeeks=()=>{ const w=$("weeks"), b=$("wkBtn"); const o=!w.classList.contains("open"); w.classList.toggle("open",o); b.setAttribute("aria-expanded",o); };
 window.setWeek=i=>{week=i;saveWeek();renderWeeks();render();};
-window.setDay=id=>{day=id; const d=DAYS[id]; seg=d?(d.segs.includes("lift")?"lift":d.segs[0]):"lift"; renderTabs();render();};
-window.setSeg=s=>{seg=s;render();};
+window.setDay=id=>{day=id; openId=null; seg=DAYS[id]?firstOpenSeg():"lift"; renderTabs();render(); window.scrollTo(0,0);};
+window.setSeg=s=>{seg=s; openId=null; render();};
+window.expand=id=>{ openId=openId===id?null:id; render(); };
 window.toggle=id=>{const k=day+"-"+seg+"-"+id; const adding=!done[k];
-  adding?done[k]=1:delete done[k]; saveDone(); render();
+  adding?done[k]=1:delete done[k]; if(adding&&openId===id) openId=null; saveDone(); render();
   if(adding){const el=document.querySelector('[data-ex="'+id+'"]');
-    if(el){el.classList.add('justdone'); setTimeout(()=>el.classList.remove('justdone'),520);}}};
-window.clearSeg=e=>{e.preventDefault(); Object.keys(done).forEach(k=>{if(k.startsWith(day+"-"+seg+"-"))delete done[k];}); saveDone(); render();};
+    if(el){el.classList.add('justdone'); setTimeout(()=>el.classList.remove('justdone'),400);}}};
+window.clearSeg=e=>{if(e&&e.preventDefault)e.preventDefault(); Object.keys(done).forEach(k=>{if(k.startsWith(day+"-"+seg+"-"))delete done[k];}); saveDone(); render();};
 
 /* ---------- journal: per-exercise log ---------- */
 const NERVE=[["none","None"],["tingle","Tingling"],["glute","Into glute"],["leg","Down leg"]];
@@ -1107,7 +1040,7 @@ function journalHTML(){
     <div class="tiles"><div class="tile"><b>${list.length}</b><span>Logged</span></div><div class="tile"><b>${avg}</b><span>Avg RPE</span></div>
     <div class="tile ${back?'bad':''}"><b>${back}</b><span>Back ache</span></div><div class="tile ${nerve?'bad':''}"><b>${nerve}</b><span>Nerve</span></div></div>`;
   if(!list.length){
-    h+=`<div class="jempty">Nothing logged this week yet.<br>Open a day and tap <b>+ Log</b> on any exercise.</div>`;
+    h+=`<div class="jempty">Nothing logged this week yet.<br>Open a day, tap an exercise, then tap <b>Log weight + back check</b>.</div>`;
   } else {
     let cur="";
     list.forEach(e=>{
@@ -1156,21 +1089,16 @@ window.timerTap=()=>{const btn=$("timerBtn");
   try{if(!actx)actx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){}
   timerEnd=Date.now()+90000; btn.className="timerbtn running";
   timerId=setInterval(()=>{const r=timerEnd-Date.now();
-    if(r<=0){clearInterval(timerId);timerId=null;btn.textContent="GO";btn.className="timerbtn donef";beep();
+    if(r<=0){clearInterval(timerId);timerId=null;btn.textContent="Go";btn.className="timerbtn donef";beep();
       setTimeout(()=>{if(!timerId){btn.textContent="Rest 90s";btn.className="timerbtn";}},2500);return;}
     const s=Math.ceil(r/1000);btn.textContent=Math.floor(s/60)+":"+String(s%60).padStart(2,"0");},200);};
 
-/* ---------- init: opens to today ---------- */
+/* ---------- init: opens to today, on the first unfinished part ---------- */
 (async function(){
   const wd=new Date().getDay();
-  const map={1:"mon",2:"tue",3:"wed",4:"thu",5:"fri",6:"sat",0:"sun"};
-  day=map[wd]||"mon";
-  const d=DAYS[day]; seg=d?(d.segs.includes("lift")?"lift":d.segs[0]):"lift";
-  $("todayLabel").textContent=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][wd];
-  $("runner").innerHTML='<div class="markrow">'+SPINE_ANAT.replace('width="54" height="248"','width="22" height="92"')+LOTUS+'</div>';
-  const railHTML=SPINE_ANAT+'<div class="railtxt">Pain Free Movement</div>';
-  $("railL").innerHTML=railHTML; $("railR").innerHTML=railHTML;
-  await loadState(); renderWeeks(); renderTabs(); render();
+  day=["sun","mon","tue","wed","thu","fri","sat"][wd];
+  $("mark").innerHTML=SPINE_ANAT.replace('width="54" height="248"','width="10" height="40"')+LOTUS.replace('width="46" height="46"','width="26" height="26"');
+  await loadState(); seg=DAYS[day]?firstOpenSeg():"lift"; renderWeeks(); renderTabs(); render();
 })();
 
 </script>
